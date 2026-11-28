@@ -233,8 +233,38 @@ module tb_sys;
         if (!$test$plusargs("nogpu")) begin
             cmd("gf 1",             "", 0, 100_000);
             cmd("hwcolor 00ff8040", "", 0, 100_000);
+            // 13: perf counters over MMIO: ID, clear, then a 41-pixel line = 41 GPU writes.
+            // Settle first: the gs/gf/hwcolor sequence above leaves the TB one prompt early
+            // (12 only checked a reply after the same 20000-clk settle).
+            repeat (20000) @(posedge clk);
+            cmd("sw 1f 800000c4",   "", 0, 100_000);
+            cmd("lw 800000c8",      "c8:13fe0001", 11, 100_000);
+            cmd("sw 3 800000c0",    "", 0, 100_000);           // clear + enable
+            cmd("sw 3 800000c4",    "", 0, 100_000);           // GPU_WR
+            cmd("lw 800000c8",      "c8:00000000", 11, 100_000);
             cmd("hwline 0 4 40 4",  "", 0, 400_000);
             repeat (20000) @(posedge clk);
+            cmd("lw 800000c8",      "c8:00000029", 11, 100_000);
+            cmd("sw 0 800000c0",    "", 0, 100_000);           // freeze
+            cmd("sw d 800000c4",    "", 0, 100_000);           // AXI_WR >= GPU_WR
+            cmd("lw 800000c8",      "", 0, 100_000);
+            cmd("sw f 800000c4",    "", 0, 100_000);           // WR_OS_SUM
+            cmd("lw 800000c8",      "", 0, 100_000);
+            if (dut.u_perf.c[13] < 41 || dut.u_perf.c[15] < 41 || dut.u_perf.c[2] < 41 ||
+                dut.u_perf.c[0] == 0 || dut.u_perf.c[8] != 0) begin
+                $display("\nTB_FAIL: perf counters AXI_WR=%0d WR_OS_SUM=%0d GPU_WREQ=%0d CYC=%0d PIXF_RD=%0d",
+                         dut.u_perf.c[13], dut.u_perf.c[15], dut.u_perf.c[2], dut.u_perf.c[0], dut.u_perf.c[8]);
+                fails = fails + 1;
+            end else $display("\n[%0t] perf: GPU_WR=%0d AXI_WR=%0d WR_OS_SUM=%0d (mean wr lat %0d clk) GPU_WREQ=%0d",
+                         $time, dut.u_perf.c[3], dut.u_perf.c[13], dut.u_perf.c[15],
+                         dut.u_perf.c[15] / dut.u_perf.c[13], dut.u_perf.c[2]);
+            cmd("sw 6 800000c0",    "", 0, 100_000);           // re-enable, freeze-on-halt armed
+            cmd("sw 5 800000c4",    "", 0, 100_000);
+            cmd("sw 1 80000084",    "", 0, 100_000);           // HALT_VAL write freezes the counters
+            cmd("lw 800000c0",      "c0:00000004", 11, 100_000);
+            cmd("sw 2 800000c0",    "", 0, 100_000);           // re-enable, not armed
+            cmd("sw 1 80000084",    "", 0, 100_000);
+            cmd("lw 800000c0",      "c0:00000002", 11, 100_000);
             cmd("gs",               "", 0, 100_000);
             cmd("lw 10404028",      "ff8040", 6, 100_000);   // frame 1 (0x10400000, 1024 px stride), x=10 y=4
             cmd("lw 10400000",      "", 0, 100_000);

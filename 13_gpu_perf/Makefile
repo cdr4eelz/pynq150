@@ -5,7 +5,8 @@
 # BRAM enables off the critical path, JTAG DDR loader (jtag_load.tcl, hwtest/jtag_run.py).
 # CPU / caches / GPU / RC on FCLK1 50 MHz, AXI on FCLK0 100 MHz. gios on the Pmod UART, 115200.
 # Runs without Linux: JTAG boot (jtag_boot.tcl: ps7_init, fpga, ps7_post_config).
-#   make sim        simsys + simmix + simthru
+#   make sim        simsys + simperf + simhz + simmix + simthru
+#   make simperf    perf_counters unit test (13), 3 seeds; simsys also reads the counters via gios
 #   make simsys     whole system: gios boots from the bios_mem image to "> ", then lw/sw/sb, gs,
 #                   gf / hwcolor / hwline with a DDR readback (TB_PASS). SYSARGS=+pf adds two
 #                   frames with the PixelFeeder on (slow); SYSARGS=+nogpu skips the GPU part.
@@ -46,12 +47,12 @@ RC_SRC   ?= $(CS)/base_mem/RequestController.v
 MIX_RUN   = iverilog -g2012 -o sim/tbmix.vvp -s tb_adapter_mixed $(call MIX_P,$(1),$(2),$(3),$(4),$(5),$(6),$(7)) $(MIX_SRCS) && \
             vvp -n sim/tbmix.vvp | grep -E "RESULT|TIME|MISMATCH|TIMEOUT|flags|PASSED|FAILED|RECOVERY_DROP" | tee -a sim/mix.log
 
-.PHONY: all help sim simsys simmix _mixrun simthru simprio simhz sim-pattern sim-tmds overlay clean
+.PHONY: all help sim simsys simperf simmix _mixrun simthru simprio simhz sim-pattern sim-tmds overlay clean
 
 all: sim
 help:
 	@sed -n '1,13p' Makefile
-sim: simsys simhz simmix simthru
+sim: simsys simperf simhz simmix simthru
 
 # BRAM images for sim/models/brams.v: the same COE files the IP scripts load (sw/, from proj150)
 sim/run/bios_mem.mif:     sw/gios.inst.coe  ; @mkdir -p sim/run && python3 sim/coe2mif.py $< > $@
@@ -65,9 +66,19 @@ simsys: $(SYS) $(ADAPTER) $(SYS_MODELS) sim/axi4_slave_pipe.v sim/tb_sys.v $(MIF
 	iverilog $(SYSFLAGS) -o sim/run/tb_sys.vvp -s tb_sys $(SYS) $(ADAPTER) $(SYS_MODELS) sim/axi4_slave_pipe.v sim/tb_sys.v
 	cd sim/run && vvp -n tb_sys.vvp $(SYSARGS) | grep -av "Untrapped ALU op\|MEMIO: Rx Shake\|^  aB:" > ../sys.log; true
 	@python3 -c "import re;s=open('sim/sys.log','rb').read().decode('latin1');open('sim/sys_uart.txt','w').write(''.join(chr(int(m,16)) for m in re.findall(r'Tx Shake \(0x([0-9a-f]{2})',s)).replace(chr(13),''))"
-	@cat sim/sys_uart.txt; grep -a "TB_\|RECOVERY_DROP\|prompt seen\|cpu out of reset" sim/sys.log
+	@cat sim/sys_uart.txt; grep -a "TB_\|RECOVERY_DROP\|prompt seen\|cpu out of reset\|perf:" sim/sys.log
 	@grep -aq "^TB_PASS" sim/sys.log
 	@! grep -aq "RECOVERY_DROP" sim/sys.log
+
+# 13: perf_counters unit test (random events + reference model, 3 seeds); simsys also reads the
+# counters over MMIO through gios (ID word, clear, GPU_WR for one hwline).
+simperf: rtl/perf_counters.v sim/tb_perf_counters.v
+	@rm -f sim/perf.log
+	@set -e; for s in 1 2 3; do \
+	  iverilog -g2012 -o sim/run/tbperf.vvp -Ptb_perf_counters.SEED=$$s sim/tb_perf_counters.v rtl/perf_counters.v; \
+	  vvp -n sim/run/tbperf.vvp | grep -E "win|PERF_|MISMATCH" | tee -a sim/perf.log; done
+	@! grep -q "PERF_FAIL\|MISMATCH" sim/perf.log
+	@echo "simperf: $$(grep -c PERF_PASS sim/perf.log)/3 PASS"
 
 simmix: $(MIX_SRCS)
 	@rm -f sim/mix.log
