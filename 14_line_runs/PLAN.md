@@ -1,6 +1,8 @@
-# 13_gpu_perf plan / analysis (JTAG boot, no Linux)
+# 14_line_runs plan / analysis (JTAG boot, no Linux)
 
-## How the GPU draws a line (RTL, read from rtl/cs150/gpu)
+13's analysis is kept below. 14 implements its first fix (same-row runs); results are in STATUS.md.
+
+## How the GPU drew a line in 13 (RTL, read from rtl/cs150/gpu)
 - LineEngine: 5 prep states, then a 2-state Bresenham loop (RUN1/RUN2). Every pixel is handed to
   ScanLineRunner as its own 1-pixel run (col_start == col_finish).
 - ScanLineRunner: IDLE -> DDR1 (command + first 16-byte data beat) -> DDR2 (second beat) -> IDLE.
@@ -34,7 +36,7 @@
 4. Latency per request is not the limit for lines: the GPU does not wait on reads, and its writes are
    posted (up to 24 queued).
 
-## Estimated gains (worst frame measured: GBUSY_MAX 855 k clk = 17.1 ms; budget 833 k clk = 16.67 ms)
+## 13's estimated gains (worst frame measured: GBUSY_MAX 855 k clk = 17.1 ms; budget 833 k clk = 16.67 ms)
 | fix | effect | est. worst frame |
 |---|---|---|
 | Coalesce same-row pixels into runs in LineEngine (SLR already does multi-chunk runs) | right-side sweeper writes 0.49x (x=700), line clk 2.0x faster (Bresenham model checked against board pixel counts) | ~11.1 ms (60 FPS with margin) |
@@ -50,3 +52,19 @@ On the other boards (not measured here): the XUPV5 RC talks directly to MIG FIFO
 (no 50/100 MHz FIFO crossing, no AXI round trip), which likely avoids the gate/latency share. The
 Arty's MIG DDR3 with masked 32-byte writes is likely write-bandwidth bound even for short lines.
 These are hypotheses; counters like these would test them on those boards.
+
+## 14: what was done and what it gave
+- LineEngine one Bresenham step per clock with a one-entry output register; a run closes when the
+  minor axis steps, at the last pixel, or on every pixel of a steep line. ScanLineRunner SOLID_MASK
+  for the LineEngine port keeps every pixel's 32-bit value identical to 13.
+- Estimated worst frame about 11.1 ms; measured GBUSY_MAX 10.48 ms (13: 17.11 ms). proj7 holds
+  60-61 FPS with the sweeper on, missed frames 66 -> 7 (start-up only).
+- Synthetic sweeper x=700: 12.09 -> 6.31 ms (1.92x), x=780: 2.06x. Write ratios equal the model.
+
+## Next options (not done)
+1. More outstanding AXI writes (8 -> 15): fills still lose 22-35% of GPU request cycles to the gate,
+   and the gate now starts to engage on long line runs too (WR_OS_MAX 27-28).
+2. pixf relax (skipped in 14, see STATUS.md): needs a second pixel-FIFO threshold.
+3. Steep lines stay one write per pixel; worth it only with a column-capable writer and more write
+   bandwidth.
+4. A 32-byte write in one RC beat (2 clk per write -> 1) once the outstanding limit is raised.

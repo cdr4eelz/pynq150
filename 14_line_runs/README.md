@@ -1,17 +1,39 @@
-# 13_gpu_perf: where proj7's sweeper frame time goes (JTAG boot, no Linux)
+# 14_line_runs: GPU lines as same-row runs (JTAG boot, no Linux)
 
-12_mem_harden plus memory-system performance counters (`rtl/perf_counters.v`), used to find out why
-proj7 drops below 60 FPS when the sweeper lines are on and the sweeper is near the right side.
+13_gpu_perf plus one GPU change: the LineEngine merges consecutive same-row pixels of a line into a
+single ScanLineRunner run, so a shallow line costs one 32-byte masked write per 8-pixel chunk per
+row instead of one per pixel. The pixels drawn are bit-identical to 13 (same Bresenham pixels,
+endpoints, colours and clipping), shown by `make simeq` and by an on-board framebuffer comparison.
+13 found that proj7's long sweeper lines were limited by the GPU issuing one write per pixel
+(about 3.3 clk per pixel); see STATUS.md for the before/after numbers.
 
 Board jumper: **JTAG boot** (not SD card). No ARM program, no Linux: `jtag_boot.tcl` runs ps7_init,
 loads the bitstream, runs ps7_post_config. PYNQ cable only (`*1234-tulA*`); never the XUPV5.
 
-    make overlay                          # Vivado 2019.1 -> ../build/gpu_perf/gpu_perf.bit
+    make overlay                          # Vivado 2019.1 -> ../build/line_runs/line_runs.bit
     xsct jtag_boot.tcl                    # boot the PYNQ (gios prompt on the Pmod UART, 115200)
     hwtest/perf_bench.py lines --x 100,300,500,700,780   # synthetic proj7 sweeper per position
     hwtest/perf_bench.py proj7 --sweeper on --secs 40 --capture capture/x.png
     hwtest/perf_bench.py read             # dump all counters
-    make sim                              # simsys simperf simhz simmix simthru;  make simprio
+    hwtest/scene_check.py cmds            # fixed line scene + per-row framebuffer XOR (compare builds)
+    make sim                              # simsys simperf simeq simhz simmix simthru;  make simprio
+
+## What changed from 13
+- `rtl/cs150/gpu/LineEngine.v`: the 2-state per-pixel loop (RUN1/RUN2, one SLR handshake per pixel)
+  is replaced by MH_STEP, one Bresenham step per clock, plus a one-entry output register. A run is
+  closed when the minor axis steps, at the last pixel, or on every pixel of a steep line (the SLR is
+  row based, so steep lines stay one pixel per run). Stepping overlaps with the SLR writing the
+  previous run; MH_DRAIN hands over the last run. Prep states and the GP-facing ports are unchanged.
+- `rtl/cs150/gpu/ScanLineRunner.v`: new `SOLID_MASK` parameter. For an SLR whose bit is set, runs are
+  drawn solid in the edge colour (interior pixels = edge colour, fill forced on), so a run's pixels
+  carry exactly the 32-bit colour 13 wrote pixel by pixel, including the top byte. Without it, the
+  SLR would skip interior pixels whenever the colour's top byte is 0, as most proj7 colours are.
+- `rtl/cs150/gpu/GPU.v`: SOLID_MASK = LineEngine's SLR only (FrameFiller, ElipseEngine and
+  RectangleEngine paths unchanged).
+- `sim/tb_line_equiv.v` + `make simeq`: 13's and 14's LineEngine/ScanLineRunner side by side on the
+  same lines under random FIFO back-pressure; per-line written bytes and the final framebuffers
+  must match. `sim/tb_sys.v`: the 41-pixel hwline is now 6 GPU writes (13: 41).
+- The perf counters are unchanged (ID still 0x13FE0001).
 
 ## Perf counters (MMIO, CPU clock domain, 50 MHz)
 
