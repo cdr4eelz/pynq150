@@ -1,11 +1,14 @@
-# 14_line_runs: 13_gpu_perf, overlay build named line_runs. 13_gpu_perf: 12_mem_harden + memory-system perf counters (rtl/perf_counters.v, MMIO
-# 0x800000C0..C8) to find where proj7's sweeper frame time goes. Base (12_mem_harden): 11_mips_gpu's cs150 MIPS150 system (CPU + I$/D$ + RequestController + GPU +
+# 14_line_runs: 13_gpu_perf + the GPU LineEngine merges consecutive same-row pixels into one
+# ScanLineRunner run (one 32-byte write per 8-pixel chunk instead of one per pixel), pixel-identical
+# to 13 (make simeq). 13_gpu_perf: 12_mem_harden + memory-system perf counters (rtl/perf_counters.v,
+# MMIO 0x800000C0..C8) to find where proj7's sweeper frame time goes. Base (12_mem_harden): 11_mips_gpu's cs150 MIPS150 system (CPU + I$/D$ + RequestController + GPU +
 # proj150 PixelFeeder) on the PYNQ-Z2 via rc_axi_fifo_adapter (HP0, base 0x10000000), hardened:
 # PixelFeeder-first RC priority with the adapter caf prog_full backlog gate (from proj150), cache
 # BRAM enables off the critical path, JTAG DDR loader (jtag_load.tcl, hwtest/jtag_run.py).
 # CPU / caches / GPU / RC on FCLK1 50 MHz, AXI on FCLK0 100 MHz. gios on the Pmod UART, 115200.
 # Runs without Linux: JTAG boot (jtag_boot.tcl: ps7_init, fpga, ps7_post_config).
-#   make sim        simsys + simperf + simhz + simmix + simthru
+#   make sim        simsys + simperf + simeq + simhz + simmix + simthru
+#   make simeq      14: LineEngine/ScanLineRunner pixel equivalence vs 13 (sim/tb_line_equiv.v), 3 seeds
 #   make simperf    perf_counters unit test (13), 3 seeds; simsys also reads the counters via gios
 #   make simsys     whole system: gios boots from the bios_mem image to "> ", then lw/sw/sb, gs,
 #                   gf / hwcolor / hwline with a DDR readback (TB_PASS). SYSARGS=+pf adds two
@@ -47,12 +50,12 @@ RC_SRC   ?= $(CS)/base_mem/RequestController.v
 MIX_RUN   = iverilog -g2012 -o sim/tbmix.vvp -s tb_adapter_mixed $(call MIX_P,$(1),$(2),$(3),$(4),$(5),$(6),$(7)) $(MIX_SRCS) && \
             vvp -n sim/tbmix.vvp | grep -E "RESULT|TIME|MISMATCH|TIMEOUT|flags|PASSED|FAILED|RECOVERY_DROP" | tee -a sim/mix.log
 
-.PHONY: all help sim simsys simperf simmix _mixrun simthru simprio simhz sim-pattern sim-tmds overlay clean
+.PHONY: all help sim simsys simperf simeq simmix _mixrun simthru simprio simhz sim-pattern sim-tmds overlay clean
 
 all: sim
 help:
 	@sed -n '1,13p' Makefile
-sim: simsys simperf simhz simmix simthru
+sim: simsys simperf simeq simhz simmix simthru
 
 # BRAM images for sim/models/brams.v: the same COE files the IP scripts load (sw/, from proj150)
 sim/run/bios_mem.mif:     sw/gios.inst.coe  ; @mkdir -p sim/run && python3 sim/coe2mif.py $< > $@
@@ -69,6 +72,29 @@ simsys: $(SYS) $(ADAPTER) $(SYS_MODELS) sim/axi4_slave_pipe.v sim/tb_sys.v $(MIF
 	@cat sim/sys_uart.txt; grep -a "TB_\|RECOVERY_DROP\|prompt seen\|cpu out of reset\|perf:" sim/sys.log
 	@grep -aq "^TB_PASS" sim/sys.log
 	@! grep -aq "RECOVERY_DROP" sim/sys.log
+
+# 14: line-drawing equivalence vs 13. 13's LineEngine/ScanLineRunner are copied from ../13_gpu_perf
+# under new module names (sim only; the SLR arbiter's two always @(list) blocks become always_comb
+# so Icarus evaluates them at time 0 - 13's LE never changes their inputs, which left next_SLR X).
+# Each seed draws ~1.4k edge-case + proj7-sweeper lines + EQ_NRAND random lines under random FIFO
+# back-pressure (EQ_FULLP/8 of cycles full) and requires identical framebuffers and per-line bytes.
+EQ13 := ../13_gpu_perf/rtl/cs150/gpu
+EQ_NRAND ?= 500
+sim/run/LineEngine13.v: $(EQ13)/LineEngine.v
+	@mkdir -p sim/run
+	sed 's/module LineEngine/module LineEngine13/' $< > $@
+sim/run/ScanLineRunner13.v: $(EQ13)/ScanLineRunner.v
+	@mkdir -p sim/run
+	sed 's/module ScanLineRunner/module ScanLineRunner13/; s/always @(live_SLR or SLR_MASTER_ready) begin:_SLR_RDY_/always_comb begin:_SLR_RDY_/; s/always @(live_SLR or SLRs_valid) begin:_SLR_PRI_/always_comb begin:_SLR_PRI_/' $< > $@
+simeq: sim/tb_line_equiv.v $(CS)/gpu/LineEngine.v $(CS)/gpu/ScanLineRunner.v sim/run/LineEngine13.v sim/run/ScanLineRunner13.v
+	@rm -f sim/eq.log
+	@set -e; for c in "1 3" "2 0" "3 6"; do set -- $$c; \
+	  iverilog -g2012 -I $(CS)/base_util -I $(CS)/gpu -o sim/run/tbeq.vvp -s tb_line_equiv -Ptb_line_equiv.SEED=$$1 \
+	    -Ptb_line_equiv.FULLP=$$2 -Ptb_line_equiv.NRAND=$(EQ_NRAND) sim/tb_line_equiv.v $(CS)/gpu/LineEngine.v \
+	    $(CS)/gpu/ScanLineRunner.v sim/run/LineEngine13.v sim/run/ScanLineRunner13.v; \
+	  vvp -n sim/run/tbeq.vvp | grep -E "^(lines|13:|14:|EQUIV_|LINE MISMATCH|FB MISMATCH|WATCHDOG)" | tee -a sim/eq.log; done
+	@! grep -q "EQUIV_FAIL\|MISMATCH\|WATCHDOG" sim/eq.log
+	@echo "simeq: $$(grep -c EQUIV_PASS sim/eq.log)/3 PASS"
 
 # 13: perf_counters unit test (random events + reference model, 3 seeds); simsys also reads the
 # counters over MMIO through gios (ID word, clear, GPU_WR for one hwline).
