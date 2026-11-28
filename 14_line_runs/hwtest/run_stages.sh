@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_stages.sh STAGE - GIOS command sequences (from proj150 hwtest) for 13_gpu_perf on the PYNQ-Z2
+# run_stages.sh STAGE - GIOS command sequences (from proj150 hwtest) for 14_line_runs on the PYNQ-Z2
 # (UART log in hwtest/logs/). Port: gios_uart.py default (Pmod FT232R), override with PORT=.
 #   banner | dcache | icache | pixfeed | pixfeed_stress | pixfeed_isolate | gpu | gpu_stress | elip | elipbig
 #   (gs_check.py logs/X.log reports the PixelFeeder resync count, gs bits 23:16, per stage)

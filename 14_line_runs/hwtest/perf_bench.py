@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""perf_bench.py - 13_gpu_perf board measurements over the gios UART (PYNQ Pmod UART only).
+"""perf_bench.py - 14_line_runs board measurements over the gios UART (PYNQ Pmod UART only).
 
   perf_bench.py lines  [--x 100,300,500,700,780] [--log F] [--json F]
       Synthetic proj7 sweeper: for each sweep position X, clear the perf counters, draw
