@@ -233,7 +233,8 @@ module tb_sys;
         if (!$test$plusargs("nogpu")) begin
             cmd("gf 1",             "", 0, 100_000);
             cmd("hwcolor 00ff8040", "", 0, 100_000);
-            // 13: perf counters over MMIO: ID, clear, then a 41-pixel line = 41 GPU writes.
+            // 13: perf counters over MMIO: ID, clear, then a 41-pixel line. 14: one same-row run over
+            // x=0..40 = 8-pixel chunks 0..5 = 6 GPU writes (13: 41, one per pixel).
             // Settle first: the gs/gf/hwcolor sequence above leaves the TB one prompt early
             // (12 only checked a reply after the same 20000-clk settle).
             repeat (20000) @(posedge clk);
@@ -244,13 +245,13 @@ module tb_sys;
             cmd("lw 800000c8",      "c8:00000000", 11, 100_000);
             cmd("hwline 0 4 40 4",  "", 0, 400_000);
             repeat (20000) @(posedge clk);
-            cmd("lw 800000c8",      "c8:00000029", 11, 100_000);
+            cmd("lw 800000c8",      "c8:00000006", 11, 100_000);
             cmd("sw 0 800000c0",    "", 0, 100_000);           // freeze
             cmd("sw d 800000c4",    "", 0, 100_000);           // AXI_WR >= GPU_WR
             cmd("lw 800000c8",      "", 0, 100_000);
             cmd("sw f 800000c4",    "", 0, 100_000);           // WR_OS_SUM
             cmd("lw 800000c8",      "", 0, 100_000);
-            if (dut.u_perf.c[13] < 41 || dut.u_perf.c[15] < 41 || dut.u_perf.c[2] < 41 ||
+            if (dut.u_perf.c[13] < 6 || dut.u_perf.c[15] < 6 || dut.u_perf.c[2] < 6 ||
                 dut.u_perf.c[0] == 0 || dut.u_perf.c[8] != 0) begin
                 $display("\nTB_FAIL: perf counters AXI_WR=%0d WR_OS_SUM=%0d GPU_WREQ=%0d CYC=%0d PIXF_RD=%0d",
                          dut.u_perf.c[13], dut.u_perf.c[15], dut.u_perf.c[2], dut.u_perf.c[0], dut.u_perf.c[8]);

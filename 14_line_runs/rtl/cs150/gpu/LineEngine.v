@@ -74,6 +74,12 @@ module LineEngine #(
 */
 
 //Master-state Hotbit-index (as opposed to full Master-State register value)
+// 14 (line runs): the 2-state per-pixel loop (RUN1 emit / RUN2 advance) is replaced by a
+//   1-pixel-per-clock STEP state plus a 1-entry output register to the ScanLineRunner.
+//   Shallow lines (MODE_tran=0) collect consecutive same-row pixels into one run, emitted
+//   when y steps or the line ends; steep lines (MODE_tran=1) emit one pixel per run, as
+//   before. The Bresenham state update is the same arithmetic as 13's RUN1/RUN2, so the
+//   pixel set is identical; the runs are drawn solid in the line colour (SLR SOLID_MASK).
     localparam
         MH_RSET     = 0, //Performing or coming out of reset       <=-.___
         MH_IDLE     = 1, //Ready for initiation                           \
@@ -82,21 +88,24 @@ module LineEngine #(
         MH_PRE3     = 4, //Prep/Normalize (examine raw x/y traits)           \
         MH_PRE2     = 5, //Prep/Normalize (translate/normalize x/y)           \
         MH_PRE1     = 6, //Prep/Normalize (finalize iteration params)         |
-        MH_RUN1     = 7, //1st-half DDR-write; next-iteration work-ahead <-=\?/
-        MH_RUN2     = 8; //2nd-half DDR-write; iteration finalize/advance ->_/
-    localparam MH__LAST = MH_RUN2;
+        MH_STEP     = 7, //One pixel per clock; close/emit runs         <-=\?/
+        MH_DRAIN    = 8; //Last run handed to the SLR                   ->_/
+    localparam MH__LAST = MH_DRAIN;
     localparam [MH__LAST:0] MS__DEAD = 0, //Initial or fault (requires reset)
         MS_RSET = (1<<MH_RSET), MS_IDLE = (1<<MH_IDLE),
         MS_PRE5 = (1<<MH_PRE5), MS_PRE4 = (1<<MH_PRE4),
         MS_PRE3 = (1<<MH_PRE3), MS_PRE2 = (1<<MH_PRE2),
         MS_PRE1 = (1<<MH_PRE1),
-        MS_RUN1 = (1<<MH_RUN1), MS_RUN2 = (1<<MH_RUN2);
+        MS_STEP = (1<<MH_STEP), MS_DRAIN = (1<<MH_DRAIN);
 
 //Key State Registers
     reg  [MH__LAST:0] ns_M, cs_M = MS__DEAD;
     reg  [ 9:0] a0,b0, a1,b1, a,b; //(a0,b0) & (a,b) redundant; kept for debug
     reg  MODE_incB, MODE_tran, MODE_flip;
     reg  [15:0] error, tempA,tempB, ADJ_negB,ADJ_posA;
+    reg  [ 9:0] rs;                         //start (a) of the run being collected
+    reg         out_v;                      //run waiting for the SLR
+    reg  [ 9:0] out_row, out_s, out_f;
 
 //Key Live-Wires & Assigns
     wire [ 9:0] x,y;
@@ -104,27 +113,34 @@ module LineEngine #(
     assign LE_ready = (cs_M[MH_IDLE]);
     assign {x,y} = (MODE_tran) ? {b,a} : {a,b};
 
-//TODO:Segregate combinational (compare/adder/etc.) vs. sequential ("enables")
     reg  decrX, decrY;
-    wire adv1, adv2;
     wire [15:0] difXu = ((decrX) ? x0_r : x1_r) - ((decrX) ? x1_r : x0_r); //Arrange >= 0 *in advance*
     wire [15:0] difYu = ((decrY) ? y0_r : y1_r) - ((decrY) ? y1_r : y0_r); //Arrange >= 0 *in advance*
     wire longerY = (difYu > difXu); //TODO:Consider algebraic re-grouping
 
+    // Bresenham step (13's RUN1 tempA/tempB, RUN2 update, now in one clock)
+    wire [15:0] errA  = error + ADJ_posA;
+    wire [15:0] errB  = error + ADJ_negB;
+    wire        stepB = errB[15];
+    wire        close_run = MODE_tran || stepB || finishingSweep; //pixel (a,b) ends its run
+    wire        out_take  = out_v && SLR_ready;                    //SLR captures this clock
+    wire        out_free  = !out_v || out_take;
+    wire        adv = cs_M[MH_STEP] && (!close_run || out_free);
+
 //Master-State machine Next-States
     always @(*) begin
         ns_M = cs_M; //Default: Hold prior state if UNASSIGNED
-        case (cs_M) //TODO:Create MM_xyz "masks" & use Parallel-Case approach
-            MS_RSET: if (!rst_r) ns_M = MS_IDLE; //Come out with a full cycle
-            MS_IDLE: if (LE_trigger) ns_M = MS_PRE5;
-            MS_PRE5: ns_M = MS_PRE4;
-            MS_PRE4: ns_M = MS_PRE3;
-            MS_PRE3: ns_M = MS_PRE2;
-            MS_PRE2: ns_M = MS_PRE1;
-            MS_PRE1: ns_M = MS_RUN1; //TODO:Check non-draw
-            MS_RUN1: if (adv1) ns_M = MS_RUN2;
-            MS_RUN2: if (adv2) ns_M = (finishingSweep) ? MS_RSET : MS_RUN1;
-            default: ns_M = MS__DEAD;
+        case (cs_M)
+            MS_RSET:  if (!rst_r) ns_M = MS_IDLE; //Come out with a full cycle
+            MS_IDLE:  if (LE_trigger) ns_M = MS_PRE5;
+            MS_PRE5:  ns_M = MS_PRE4;
+            MS_PRE4:  ns_M = MS_PRE3;
+            MS_PRE3:  ns_M = MS_PRE2;
+            MS_PRE2:  ns_M = MS_PRE1;
+            MS_PRE1:  ns_M = MS_STEP;
+            MS_STEP:  if (adv && finishingSweep) ns_M = MS_DRAIN;
+            MS_DRAIN: if (out_free) ns_M = MS_RSET;
+            default:  ns_M = MS__DEAD;
         endcase
     end
 
@@ -132,10 +148,10 @@ module LineEngine #(
     always @(posedge clk) begin
         if (rst_r) cs_M <= MS_RSET; else cs_M <= ns_M;
 
-//TODO:Set registers to "don't care" when possible (allow re-use/optimizations)
         case (cs_M)
             MS_RSET: begin
-                {a,b} <= 0; //Not much important about reset, better to not-care!
+                {a,b} <= 0;
+                out_v <= 1'b0;
             end
             MS_IDLE: if (LE_trigger) begin
                 //TODO:Apply x/y CLIP or at least detect when needed & apply next
@@ -166,43 +182,37 @@ module LineEngine #(
                 error     <= (tempA >> 1);
                 a         <= a0;
                 b         <= b0;
+                rs        <= a0;
+                out_v     <= 1'b0;
             end
-        //COALESCE OPPORTUNITY (shallow lines, MODE_tran=0): a=x steps EVERY iteration, b=y
-        //  only steps when tempB goes negative, so same-y pixels arrive back-to-back as
-        //  separate 1-pixel SLR runs (col_start==col_finish). Could instead extend the
-        //  current run's finish column while y is unchanged & flush when y steps or the
-        //  line ends; ScanLineRunner already handles multi-pixel runs (up to 8x fewer
-        //  32-byte writes). N/A for steep lines (MODE_tran=1): axes swapped, y changes
-        //  every pixel.
-            MS_RUN1: if (adv1) begin
-                tempA     <= error + ADJ_posA;
-                tempB     <= error + ADJ_negB;
+            MS_STEP: begin
+                if (adv) begin
+                    a     <= (a+1);
+                    b     <= (stepB) ? ((MODE_incB)?(b+1):(b-1)) : b;
+                    error <= (stepB) ? errA : errB;
+                    if (close_run) begin
+                        out_v   <= 1'b1;
+                        out_row <= (MODE_tran) ? a  : b;
+                        out_s   <= (MODE_tran) ? b  : rs;
+                        out_f   <= (MODE_tran) ? b  : a;
+                        rs      <= (a+1);
+                    end else if (out_take) out_v <= 1'b0;
+                end else if (out_take) out_v <= 1'b0;
             end
-            MS_RUN2: if (adv2) begin
-                //a & b affect x & y (preserve until x & y made it to PixelRunner)
-                a         <= (a+1); //up-counter w/enable
-                b         <= (tempB[15]) ? ((MODE_incB)?(b+1):(b-1)) : b; //up/down w/enable
-                error     <= (tempB[15]) ? tempA : tempB;
-            end
+            MS_DRAIN: if (out_take) out_v <= 1'b0;
         endcase
 
     end
 
 
-//Write "run" of pixels instead via ScanLineRunner module
-    assign SLR_valid        = cs_M[MH_RUN1],
+//Write "runs" of pixels via ScanLineRunner (solid in the line colour: SOLID_MASK in GPU.v)
+    assign SLR_valid        = out_v,
             SLR_frame       = {4'h1, framebits[5:0], 22'b0},
             SLR_color_edge  = color_r,
-            SLR_color_fill  = { color_r[31:24], //Left/Right 1-pixel
-                                color_r[23:16] >> 1, //Darkened
-                                color_r[15: 8] >> 1,
-                                color_r[ 7: 0] },
-            SLR_col_start   = x - 0,//2,
-            SLR_col_finish  = x + 0,//2,
-            SLR_row         = y;
-
-    assign adv1   = SLR_ready, //Used iif MH_RUN1 implying SLR_valid
-            adv2  = 1'b1;
+            SLR_color_fill  = color_r,
+            SLR_col_start   = out_s,
+            SLR_col_finish  = out_f,
+            SLR_row         = out_row;
 
 
 //synthesis translate_off
