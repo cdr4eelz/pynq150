@@ -177,7 +177,8 @@ module GPU #(
         .SCREEN_WIDTH(SCREEN_WIDTH),
         .SCREEN_HEIGHT(SCREEN_HEIGHT),
         .LITTLEWORDIAN(LITTLEWORDIAN),
-        .SLR_COUNT(SLR__CNT)
+        .SLR_COUNT(SLR__CNT),
+        .SOLID_MASK(32'd1 << SLR_LE)    //14: LineEngine runs are solid in the line colour
     ) slr (
         .clk(clk),
         .rst(rst),

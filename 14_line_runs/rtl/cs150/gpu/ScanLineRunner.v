@@ -8,7 +8,8 @@
 module ScanLineRunner #(
     parameter SCREEN_WIDTH=800, SCREEN_HEIGHT=600,
     parameter LITTLEWORDIAN=1,  //Order of 32-bit WORDS within each 256-bit block
-    parameter SLR_COUNT=1       //Arbitrate multiple SLRs
+    parameter SLR_COUNT=1,      //Arbitrate multiple SLRs
+    parameter [31:0] SOLID_MASK=0 //14: bit i set = SLR i's runs are solid in its edge colour
 )(
     input           clk, rst,
 
@@ -106,6 +107,7 @@ module ScanLineRunner #(
     reg  [ 3:0] maskW;
     reg  [31:0] maskC [3:0]; //Array rather than "bus style" vector concatenation
     reg  [31:0] r_color_edge, r_color_fill;
+    reg         r_solid;        //14: interior pixels in the edge colour, always filled
 
     wire [ 9:0] x = {X8[6:0], 3'b000}; //Truncate to first pixel in chunk of 8 (match memory width)
     wire [ 5:0] framebits = SLR_frame[27:22];
@@ -124,7 +126,7 @@ module ScanLineRunner #(
     wire [ 7:0] fill8 = ( (r_fill_L & {8{ isFIRST8}}) | (r_fill_R & {8{ isLAST8}}) );
 //  wire [ 7:0] mask8 = (edge8 & fill8); //"either is active" (active-lo)
     wire        hi4 = (LITTLEWORDIAN) ? cs_M[MH_DDR1] : cs_M[MH_DDR2];
-    wire fill_active = |(r_color_fill & 32'hFF_000000);
+    wire fill_active = r_solid || |(r_color_fill & 32'hFF_000000);
 
     wire wdr_advance1 = (!wdf_full && !caf_full);
     wire wdr_advance2 = (!wdf_full);
@@ -178,7 +180,8 @@ module ScanLineRunner #(
                 {r_edge_L, r_fill_L} <= {c_edge_L, c_fill_L};
                 {r_edge_R, r_fill_R} <= {c_edge_R, c_fill_R};
                 r_color_edge <= SLR_color_edge;
-                r_color_fill <= SLR_color_fill;
+                r_solid      <= SOLID_MASK[live_SLR];
+                r_color_fill <= (SOLID_MASK[live_SLR]) ? SLR_color_edge : SLR_color_fill;
             end
             MS_DDR1: begin
                 //NADA
