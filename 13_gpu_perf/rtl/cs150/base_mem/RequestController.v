@@ -109,7 +109,11 @@ module RequestController(
     output          line_wdf_full,
     // Bypass (outputs);            [Write-only]
     output          bpas_waf_full,
-    output          bpas_wdf_full
+    output          bpas_wdf_full,
+
+    // 13 (perf counters): selected path and its gate, for stall attribution
+    output [  2:0]  dbg_access,
+    output          dbg_gate_full
 );
 
 
@@ -356,5 +360,8 @@ module RequestController(
     assign line_wdf_full  = (fifo_access == LINE_ACCESS)  ? gate_full : 1'b1;
     assign bpas_waf_full  = (fifo_access == BPAS_ACCESS)  ? gate_full : 1'b1;
     assign bpas_wdf_full  = (fifo_access == BPAS_ACCESS)  ? gate_full : 1'b1;
+
+    assign dbg_access    = fifo_access;
+    assign dbg_gate_full = gate_full;
 
 endmodule

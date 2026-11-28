@@ -84,6 +84,8 @@ module rc_axi_fifo_adapter #(
                                          // the RequestController + clients in reset
                                          // until this is 1 (FIFO Generator ignores
                                          // writes during its reset recovery)
+    output reg  [10:0]   wr_os,          // 13: clk, writes accepted and not yet completed (B)
+    output reg  [10:0]   rd_os,          // 13: clk, reads accepted and not yet completed (RLAST)
     output wire          idle,           // clk: every accepted command has completed
                                          // (B / RLAST): data is in DDR
 
@@ -359,6 +361,22 @@ module rc_axi_fifo_adapter #(
             wrd_p <= wrd_c; rdd_p <= rdd_c; bad_p <= bad_c;
             pend  <= pend + {10'd0, caf_wren}
                           - (wrd_c - wrd_p) - (rdd_c - rdd_p) - (bad_c - bad_p);
+        end
+    end
+
+    // 13: per-type outstanding counts on clk for the perf counters (latency by
+    // Little's law). Issued counts are taken at caf_wren, completions are the
+    // synced gray counters above, so each includes mig_caf queueing and ~2-3 clk
+    // of CDC delay.
+    reg [10:0] wr_iss, rd_iss;
+    always @(posedge clk) begin
+        if (rst) begin
+            wr_iss <= 11'd0; rd_iss <= 11'd0; wr_os <= 11'd0; rd_os <= 11'd0;
+        end else begin
+            if (caf_wren && caf_cadr[33:31] == 3'b000) wr_iss <= wr_iss + 11'd1;
+            if (caf_wren && caf_cadr[33:31] == 3'b001) rd_iss <= rd_iss + 11'd1;
+            wr_os <= wr_iss - wrd_p;
+            rd_os <= rd_iss - rdd_p;
         end
     end
 
