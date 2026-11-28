@@ -1,4 +1,5 @@
-# 12_mem_harden: 11_mips_gpu's cs150 MIPS150 system (CPU + I$/D$ + RequestController + GPU +
+# 13_gpu_perf: 12_mem_harden + memory-system perf counters (rtl/perf_counters.v, MMIO
+# 0x800000C0..C8) to find where proj7's sweeper frame time goes. Base (12_mem_harden): 11_mips_gpu's cs150 MIPS150 system (CPU + I$/D$ + RequestController + GPU +
 # proj150 PixelFeeder) on the PYNQ-Z2 via rc_axi_fifo_adapter (HP0, base 0x10000000), hardened:
 # PixelFeeder-first RC priority with the adapter caf prog_full backlog gate (from proj150), cache
 # BRAM enables off the critical path, JTAG DDR loader (jtag_load.tcl, hwtest/jtag_run.py).
@@ -13,7 +14,7 @@
 #   make simhz      same-line race test on 12's adapter (3 seeds) + check-removed control (must catch it)
 #   make simprio    PixelFeeder read latency under write load, 12 RC vs sim/ref 11 RC (sim/prio.log)
 #   make sim-pattern / sim-tmds   08's timing + pattern and TMDS checks
-#   make overlay    Vivado 2019.1 -> ../build/mem_harden/mem_harden.{bit,hwh} + ps7_init.tcl
+#   make overlay    Vivado 2019.1 -> ../build/gpu_perf/gpu_perf.{bit,hwh} + ps7_init.tcl
 
 VIVADO  ?= /tools/Xilinx/Vivado/2019.1/bin/vivado
 VBIN    ?= /tools/Xilinx/Vivado/2019.1/bin
@@ -143,7 +144,7 @@ sim-tmds: sim/tb_tmds_encoder.v $(VENDOR)/DVI_Constants.vhd $(VENDOR)/TMDS_Encod
 
 overlay:
 	@mkdir -p $(REPO)/build/logs
-	$(VIVADO_BAT) -log $(REPO)/build/logs/mem_harden.log -source build_mem_harden.tcl
+	$(VIVADO_BAT) -log $(REPO)/build/logs/gpu_perf.log -source build_gpu_perf.tcl
 
 clean:
 	rm -rf sim/*.vvp sim/*.vcd sim/*.log sim/sys_uart.txt sim/run sim/xsim *.jou *.log .Xil
