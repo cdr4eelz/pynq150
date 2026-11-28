@@ -23,7 +23,12 @@ module MemMapIO #(
     output          pf_vframe,  gp_vcode,  gp_vframe,
     output [ 31:0]  pf_wframe,  gp_wcode,  gp_wframe,
     input  [ 31:0]              gp_rcode,
-    input  [ 15:0]  pf_status,             gp_status
+    input  [ 15:0]  pf_status,             gp_status,
+// 13: perf counters (perf_counters.v in sys_core)
+    output          perf_clr,
+    output          perf_en,
+    output [  4:0]  perf_sel,
+    input  [ 31:0]  perf_data
 );
 
 //                  Table 2: I/O Memory Map
@@ -54,7 +59,13 @@ localparam [5:0]            //   DATA-ENCODING/DESC
 //h020    32'h80000080    Random 32-bits from PRNG      Read / write seed
     A_Random32      =6'h20, // A LFSR output with writeable seed
 //h021    32'h80000084    HALT value                    Read / write
-    A_HaltVal       =6'h21; // Store value for BIOS or emulator to see
+    A_HaltVal       =6'h21, // Store value for BIOS or emulator to see
+//h030    32'h800000C0    PERF_CTRL (13)                W: bit0 clear, bit1 enable, bit2 freeze-on-halt / R
+    A_PerfCtrl      =6'h30,
+//h031    32'h800000C4    PERF_SEL  (13)                Read / Write counter index
+    A_PerfSel       =6'h31,
+//h032    32'h800000C8    PERF_DATA (13)                Read counter[PERF_SEL]
+    A_PerfData      =6'h32;
 //
 //TODO: Add "breadcrum" location which writes the PC and a custom value for
 //    : debugging purposes. THe writes would go into a FIFO and reads would
@@ -66,8 +77,9 @@ localparam [5:0]            //   DATA-ENCODING/DESC
                H_D0RxData  = 3,   H_CntCycle  = 4,   H_CntInst   = 5,
                H_ResetCnt  = 6,   H_PFFrame   = 7,   H_GPFrame   = 8,
                H_GPCode    = 9,   H_GPUStatus =10, //Custom vals follow:
-               H_Random32  =11,   H_HaltVal   =12;
-    localparam H__LAST = H_HaltVal;
+               H_Random32  =11,   H_HaltVal   =12,
+               H_PerfCtrl  =13,   H_PerfSel   =14;
+    localparam H__LAST = H_PerfSel;
 
     wire isWrite = (ena &&  |wea); // != 4'b0000
     wire isRead  = (ena && ~|wea); // == 4'b0000
@@ -89,6 +101,8 @@ localparam [5:0]            //   DATA-ENCODING/DESC
             // Custom MMIO locations follow:
             A_Random32  : HOT_ADDR = (1 << H_Random32);
             A_HaltVal   : HOT_ADDR = (1 << H_HaltVal);
+            A_PerfCtrl  : HOT_ADDR = (1 << H_PerfCtrl);
+            A_PerfSel   : HOT_ADDR = (1 << H_PerfSel);
             default: HOT_ADDR = 0;
         endcase
     end
@@ -153,6 +167,23 @@ localparam [5:0]            //   DATA-ENCODING/DESC
     assign gp_wframe = gp_wframe_r, gp_vframe = gp_vframe_r;
     assign gp_wcode  = gp_wcode_r,  gp_vcode  = gp_vcode_r;
 
+// 13: perf counter control (registered; data captured locally so the route from
+//     perf_counters is a full register-to-register cycle)
+    reg          perf_clr_r, perf_en_r, perf_foh_r; // foh: a HALT_VAL write clears enable
+    reg  [ 4:0]  perf_sel_r;
+    reg  [31:0]  perf_data_r;
+    always @(posedge clk) begin:_REG_PERF_
+        if (rst) begin
+            perf_clr_r <= 1'b0; perf_en_r <= 1'b1; perf_foh_r <= 1'b1; perf_sel_r <= 5'd31;
+        end else begin
+            perf_clr_r <= isWrite && HOT_ADDR[H_PerfCtrl] && dina[0];
+            if (isWrite && HOT_ADDR[H_PerfCtrl]) {perf_foh_r, perf_en_r} <= dina[2:1];
+            else if (isWrite && HOT_ADDR[H_HaltVal] && perf_foh_r) perf_en_r <= 1'b0;
+            if (isWrite && HOT_ADDR[H_PerfSel])  perf_sel_r <= dina[4:0];
+        end
+        perf_data_r <= perf_data;
+    end
+    assign perf_clr = perf_clr_r, perf_en = perf_en_r, perf_sel = perf_sel_r;
     wire [31:0] prng_out;
     reg  [31:0] prng_out_r;
     always @(posedge clk) begin
@@ -175,6 +206,9 @@ localparam [5:0]            //   DATA-ENCODING/DESC
             // Custom MMIO locations...
             A_Random32  : MUX_DOUTA = prng_out_r;
             A_HaltVal   : MUX_DOUTA = halt_val_r;
+            A_PerfCtrl  : MUX_DOUTA = {29'd0, perf_foh_r, perf_en_r, 1'b0};
+            A_PerfSel   : MUX_DOUTA = {27'd0, perf_sel_r};
+            A_PerfData  : MUX_DOUTA = perf_data_r;
             // "default" sets special val to mark read of unmapped address:
             default: MUX_DOUTA = (BADNESS) ? BAD_WORD : 32'dx;
         endcase

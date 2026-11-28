@@ -25,7 +25,11 @@ module MIPS150 #(
     output [ 31:0]  pf_wframe,    gp_wcode, gp_wframe,
     input  [ 31:0]                gp_rcode,
     input  [ 15:0]  pf_status,              gp_status,
-    input           irq_pf_frame, irq_gp_done
+    input           irq_pf_frame, irq_gp_done,
+// 13: perf counters (MMIO 0x800000C0..C8)
+    output          perf_clr, perf_en,
+    output [  4:0]  perf_sel,
+    input  [ 31:0]  perf_data
 );
 
     wire irq_UARX, irq_UATX;
@@ -78,6 +82,7 @@ generate if (CPU_CORE=="ECHODDR") begin:NOMEMS
 
     assign pf_vframe = 1'b0, gp_vcode = 1'b0, gp_vframe = 1'b0,
             pf_wframe = 32'bx, gp_wcode = 32'bx, gp_wframe = 32'bx;
+    assign perf_clr = 1'b0, perf_en = 1'b0, perf_sel = 5'd0;
 
 end else begin:MEMS //"MIPS" & any others wanting MemBank
 
@@ -108,7 +113,8 @@ end else begin:MEMS //"MIPS" & any others wanting MemBank
         .pf_vframe(pf_vframe),   .gp_vcode(gp_vcode), .gp_vframe(gp_vframe),
         .pf_wframe(pf_wframe),   .gp_wcode(gp_wcode), .gp_wframe(gp_wframe),
                                  .gp_rcode(gp_rcode),
-        .pf_status(pf_status),                        .gp_status(gp_status)
+        .pf_status(pf_status),                        .gp_status(gp_status),
+        .perf_clr(perf_clr), .perf_en(perf_en), .perf_sel(perf_sel), .perf_data(perf_data)
     );
 
 end endgenerate

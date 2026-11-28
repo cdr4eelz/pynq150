@@ -24,7 +24,7 @@ ADAPTER ?= rtl/rc_axi_fifo_adapter.v
 VIVADO_BAT := $(VIVADO) -mode batch -notrace -nojournal
 
 CS := rtl/cs150
-SYS := rtl/sys_core.v rtl/pixel_feeder_rc.v rtl/pf_video_sink.v rtl/vga_timing.v rtl/proj150/PixelFeeder.v \
+SYS := rtl/sys_core.v rtl/perf_counters.v rtl/pixel_feeder_rc.v rtl/pf_video_sink.v rtl/vga_timing.v rtl/proj150/PixelFeeder.v \
        $(CS)/MIPS150.v $(CS)/TunTap.v \
        $(addprefix $(CS)/cpu/,CPUMIPS.v COP0150.v MemBank.v MemMapIO.v StageF.v StageDX.v StageMW.v) \
        $(addprefix $(CS)/base_io/,UART.v UARTRVA.v UAReceive.v UATransmit.v) \

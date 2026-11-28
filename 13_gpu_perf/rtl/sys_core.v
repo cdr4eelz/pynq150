@@ -116,6 +116,9 @@ module sys_core #(
     wire [31:0] pf_wframe, gp_wcode, gp_wframe, gp_rcode;
     wire [15:0] pf_status, gp_status;
     wire        irq_pf_frame, irq_gp_done;
+    wire        perf_clr, perf_en;          // 13: perf counters
+    wire [4:0]  perf_sel;
+    wire [31:0] perf_data;
 
     MIPS150 #(
         .CPU_FREQ(CPU_FREQ), .PC_BOOT(32'h4000_0000), .CPU_CORE("MIPS")
@@ -131,11 +134,15 @@ module sys_core #(
         .pf_wframe(pf_wframe), .gp_wcode(gp_wcode), .gp_wframe(gp_wframe),
         .gp_rcode(gp_rcode),
         .pf_status(pf_status), .gp_status(gp_status),
-        .irq_pf_frame(irq_pf_frame), .irq_gp_done(irq_gp_done)
+        .irq_pf_frame(irq_pf_frame), .irq_gp_done(irq_gp_done),
+        .perf_clr(perf_clr), .perf_en(perf_en), .perf_sel(perf_sel), .perf_data(perf_data)
     );
 
     // ---------------- RequestController + clients (Memory150.v) ----------------
     wire         rcon_caf_full, rcon_caf_wren, rcon_caf_backlog;
+    wire [2:0]   rc_dbg_access;             // 13
+    wire         rc_dbg_gate_full;
+    wire [10:0]  a_wr_os, a_rd_os;
     wire [33:0]  rcon_caf_cadr;
     wire         rcon_wdf_full, rcon_wdf_wren;
     wire [143:0] rcon_wdf_mdat;
@@ -220,7 +227,8 @@ module sys_core #(
         .gcmd_raf_full(gcmd_raf_full), .gcmd_rdf_wren(gcmd_rdf_wren),
         .pixf_raf_full(pixf_raf_full), .pixf_rdf_wren(pixf_rdf_wren),
         .fill_waf_full(), .fill_wdf_full(), .line_waf_full(), .line_wdf_full(),
-        .bpas_waf_full(bpas_waf_full), .bpas_wdf_full(bpas_wdf_full));
+        .bpas_waf_full(bpas_waf_full), .bpas_wdf_full(bpas_wdf_full),
+        .dbg_access(rc_dbg_access), .dbg_gate_full(rc_dbg_gate_full));
 
     wire axi_err, bad_cmd, a_idle;
     wire [3:0] peak_wr, peak_rd;
@@ -228,6 +236,7 @@ module sys_core #(
         .clk(clk), .rst(rst_in), .axi_clk(axi_clk), .axi_rst(axi_rst), .ready(a_ready),
         .base_addr(BASE), .clr_err(1'b0),
         .axi_err(axi_err), .bad_cmd(bad_cmd), .peak_wr(peak_wr), .peak_rd(peak_rd), .idle(a_idle),
+        .wr_os(a_wr_os), .rd_os(a_rd_os),
         .caf_wren(rcon_caf_wren), .caf_cadr(rcon_caf_cadr), .caf_full(rcon_caf_full),
         .caf_backlog(rcon_caf_backlog),
         .wdf_wren(rcon_wdf_wren), .wdf_mdat(rcon_wdf_mdat), .wdf_full(rcon_wdf_full),
@@ -257,6 +266,16 @@ module sys_core #(
     ) u_timing (
         .clk(pix_clk), .rst_n(!pix_rst),
         .x(x), .y(y), .de(t_de), .hs(t_hs), .vs(t_vs), .frame_tick(frame_tick));
+
+    // ---------------- 13: memory-system perf counters (MMIO 0x800000C0..C8) ----------------
+    perf_counters u_perf (
+        .clk(clk), .rst(rst_bus), .clr(perf_clr), .en(perf_en), .sel(perf_sel), .q(perf_data),
+        .gpu_busy(!gp_status[0]), .gpu_waf_wren(bpas_waf_wren),
+        .rc_access(rc_dbg_access), .rc_gate_full(rc_dbg_gate_full),
+        .rc_caf_wren(rcon_caf_wren), .rc_caf_cmd(rcon_caf_cadr[33:31]),
+        .rc_backlog(rcon_caf_backlog), .rc_ffull(rcon_caf_full || rcon_wdf_full),
+        .wr_os(a_wr_os), .rd_os(a_rd_os), .pf_write(pf_vframe),
+        .pix_clk(pix_clk), .frame_tick(frame_tick));
 
     wire uf_tog;
     pf_video_sink u_sink (

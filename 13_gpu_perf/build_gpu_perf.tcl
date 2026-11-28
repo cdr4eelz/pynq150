@@ -29,6 +29,7 @@ add_files -norecurse [list \
     [file join $root rtl pf_video_sink.v] \
     [file join $root rtl vga_timing.v] \
     [file join $root rtl sys_core.v] \
+    [file join $root rtl perf_counters.v] \
     [file join $root rtl mips_gpu_top.v] \
     [file join $cs MIPS150.v] [file join $cs TunTap.v] \
     [file join $cs cpu CPUMIPS.v] [file join $cs cpu COP0150.v] [file join $cs cpu MemBank.v] \
