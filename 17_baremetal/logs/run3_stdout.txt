@@ -1,0 +1,177 @@
+rst -system
+ps7_init
+fpga /home/ejr/pynq150/build/wr_bursts/wr_bursts.bit
+initializing  0%    0MB   0.0MB/s  ??:?? ETA 27%    1MB   2.0MB/s  ??:?? ETA 49%    1MB   1.8MB/s  ??:?? ETA 71%    2MB   1.8MB/s  ??:?? ETA 94%    3MB   1.7MB/s  ??:?? ETA100%    3MB   1.8MB/s  00:02    
+ps7_post_config
+FPGA0_CLK_CTRL  0x00200500
+FPGA1_CLK_CTRL  0x00400500
+FPGA_RST_CTRL   0x00000000
+LVL_SHFTR_EN    0x0000000f
+dow /home/ejr/pynq150/17_baremetal/arm/grader.elf
+Downloading Program -- /home/ejr/pynq150/17_baremetal/arm/grader.elf
+	section, .text: 0x00100000 - 0x00104e8f
+	section, .ARM.exidx: 0x00104e90 - 0x00104e97
+	section, .data: 0x00104e98 - 0x00104e9b
+	section, .bss: 0x00104e9c - 0x00105307
+  0%    0MB   0.0MB/s  ??:?? ETA100%    0MB   0.5MB/s  00:00    
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded /home/ejr/pynq150/17_baremetal/arm/grader.elf
+con
+ARM_STARTED
+
+
+pynq150 bare-metal ARM console (17_baremetal, build Nov 28 2026 16:49:35)
+PS7 core 0, global timer 325000000 Hz
+FPGA0_CLK_CTRL 0x00200500  FPGA1_CLK_CTRL 0x00400500  FPGA_RST_CTRL 0x00000000 (PL running)
+MIPS image 132 words, next region 0x10200000 (0/8 used), current entry/mailbox 0x10200000/0x10210000
+harness: VIRTUAL table (no harness RTL in this bitstream; legacy backends: SLCR + DDR mailbox)
+  [0] type 1 v1.0 base 0x01000 size 0x1000  driver: reset
+  [1] type 2 v1.0 base 0x02000 size 0x1000  driver: perf
+  [2] type 3 v1.0 base 0x03000 size 0x1000  driver: mailbox
+  [3] type 4 v1.0 base 0x04000 size 0x1000  driver: memload
+type `help`. PS UART0 = onboard USB-UART; the MIPS/gios UART is the Pmod adapter.
+autorun requested by the JTAG host
+
+=== AUTOGRADER PROTOTYPE (perf ID 0x16fe0001) ===
+
+[test 0] smoke   (ALU + MMIO + mailbox)
+  PL released. READY: waiting for host kick, `jal 10200000` at the gios prompt on the Pmod UART (kick.py)
+  MIPS running
+  CYC = 0x00000144 (324)
+  CPU_RD = 0x00000003 (3)
+  CPU_WR = 0x00000002 (2)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00000002 (2)
+  AXI_RD = 0x00000003 (3)
+  AW_BURSTS = 0x00000003 (3)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 287, instrs 214 => 0.005 ms at 50 MHz
+  HP0 wr lat 43.0 clk, rd lat 30.0 clk, wr 9.87 MB/s, rd 14.81 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.66
+  PASS
+
+[test 1] memwalk (256 KiB fill/verify/copy)
+  PL released. READY: waiting for host kick, `jal 10240000` at the gios prompt on the Pmod UART (kick.py)
+  MIPS running
+  ARM verified 2 x 65536 words in DDR and the checksum
+  CYC = 0x000b405a (737370)
+  CPU_RD = 0x0000100c (4108)
+  CPU_WR = 0x00008000 (32768)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00008000 (32768)
+  AXI_RD = 0x0000100c (4108)
+  AW_BURSTS = 0x00008001 (32769)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 737335, instrs 524314 => 14.746 ms at 50 MHz
+  HP0 wr lat 30.0 clk, rd lat 31.1 clk, wr 71.10 MB/s, rd 8.91 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.99
+  PASS
+
+[test 2] hang    (infinite loop: watchdog)
+  PL released. READY: waiting for host kick, `jal 10280000` at the gios prompt on the Pmod UART (kick.py)
+  MIPS running
+  PASS: TIMEOUT after 3000 ms as expected, PL reset next
+
+[test 3] smoke   (after hang: PL reset recovery)
+  PL released. READY: waiting for host kick, `jal 102c0000` at the gios prompt on the Pmod UART (kick.py)
+  MIPS running
+  CYC = 0x00000144 (324)
+  CPU_RD = 0x00000003 (3)
+  CPU_WR = 0x00000002 (2)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00000002 (2)
+  AXI_RD = 0x00000003 (3)
+  AW_BURSTS = 0x00000003 (3)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 287, instrs 214 => 0.005 ms at 50 MHz
+  HP0 wr lat 43.0 clk, rd lat 29.6 clk, wr 9.87 MB/s, rd 14.81 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.66
+  PASS
+
+=== SCORECARD 4/4 ALL PASS ===
+PL left in reset (use `reset release` to run it)
+
+arm> 
+LOG_STATE=0x1 pass=4 fail=0
+
+RUN_BAREMETAL_DONE
+--- PS UART console as seen by kick.py ---
+
+
+pynq150 bare-metal ARM console (17_baremetal, build Nov 28 2026 16:49:35)
+PS7 core 0, global timer 325000000 Hz
+FPGA0_CLK_CTRL 0x00200500  FPGA1_CLK_CTRL 0x00400500  FPGA_RST_CTRL 0x00000000 (PL running)
+MIPS image 132 words, next region 0x10200000 (0/8 used), current entry/mailbox 0x10200000/0x10210000
+harness: VIRTUAL table (no harness RTL in this bitstream; legacy backends: SLCR + DDR mailbox)
+  [0] type 1 v1.0 base 0x01000 size 0x1000  driver: reset
+  [1] type 2 v1.0 base 0x02000 size 0x1000  driver: perf
+  [2] type 3 v1.0 base 0x03000 size 0x1000  driver: mailbox
+  [3] type 4 v1.0 base 0x04000 size 0x1000  driver: memload
+type `help`. PS UART0 = onboard USB-UART; the MIPS/gios UART is the Pmod adapter.
+autorun requested by the JTAG host
+
+=== AUTOGRADER PROTOTYPE (perf ID 0x16fe0001) ===
+
+[test 0] smoke   (ALU + MMIO + mailbox)
+  PL released. READY: waiting for host kick, `jal 10200000` at the gios prompt on the Pmod UART (kick.py)
+kick: sent jal 10200000
+  MIPS running
+  CYC = 0x00000144 (324)
+  CPU_RD = 0x00000003 (3)
+  CPU_WR = 0x00000002 (2)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00000002 (2)
+  AXI_RD = 0x00000003 (3)
+  AW_BURSTS = 0x00000003 (3)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 287, instrs 214 => 0.005 ms at 50 MHz
+  HP0 wr lat 43.0 clk, rd lat 30.0 clk, wr 9.87 MB/s, rd 14.81 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.66
+  PASS
+
+[test 1] memwalk (256 KiB fill/verify/copy)
+  PL released. READY: waiting for host kick, `jal 10240000` at the gios prompt on the Pmod UART (kick.py)
+kick: sent jal 10240000
+  MIPS running
+  ARM verified 2 x 65536 words in DDR and the checksum
+  CYC = 0x000b405a (737370)
+  CPU_RD = 0x0000100c (4108)
+  CPU_WR = 0x00008000 (32768)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00008000 (32768)
+  AXI_RD = 0x0000100c (4108)
+  AW_BURSTS = 0x00008001 (32769)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 737335, instrs 524314 => 14.746 ms at 50 MHz
+  HP0 wr lat 30.0 clk, rd lat 31.1 clk, wr 71.10 MB/s, rd 8.91 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.99
+  PASS
+
+[test 2] hang    (infinite loop: watchdog)
+  PL released. READY: waiting for host kick, `jal 10280000` at the gios prompt on the Pmod UART (kick.py)
+kick: sent jal 10280000
+  MIPS running
+  PASS: TIMEOUT after 3000 ms as expected, PL reset next
+
+[test 3] smoke   (after hang: PL reset recovery)
+  PL released. READY: waiting for host kick, `jal 102c0000` at the gios prompt on the Pmod UART (kick.py)
+kick: sent jal 102c0000
+  MIPS running
+  CYC = 0x00000144 (324)
+  CPU_RD = 0x00000003 (3)
+  CPU_WR = 0x00000002 (2)
+  RC_BACKLOG = 0x00000000 (0)
+  AXI_WR = 0x00000002 (2)
+  AXI_RD = 0x00000003 (3)
+  AW_BURSTS = 0x00000003 (3)
+  ID = 0x16fe0001 (385744897)
+  MIPS cycles 287, instrs 214 => 0.005 ms at 50 MHz
+  HP0 wr lat 43.0 clk, rd lat 29.6 clk, wr 9.87 MB/s, rd 14.81 MB/s
+  RC writes per HP0 write burst (AXI_WR / AW_BURSTS) 0.66
+  PASS
+
+=== SCORECARD 4/4 ALL PASS ===
+PL left in reset (use `reset release` to run it)
+
+arm> 
+kick.py: 4 kick(s) sent

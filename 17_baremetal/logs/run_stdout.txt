@@ -1,0 +1,38 @@
+rst -system
+ps7_init
+fpga /home/ejr/pynq150/build/wr_bursts/wr_bursts.bit
+initializing  0%    0MB   0.0MB/s  ??:?? ETA 27%    1MB   2.0MB/s  ??:?? ETA 49%    1MB   1.8MB/s  ??:?? ETA 71%    2MB   1.8MB/s  ??:?? ETA 94%    3MB   1.7MB/s  ??:?? ETA100%    3MB   1.8MB/s  00:02    
+ps7_post_config
+FPGA0_CLK_CTRL  0x00200500
+FPGA1_CLK_CTRL  0x00400500
+FPGA_RST_CTRL   0x00000000
+LVL_SHFTR_EN    0x0000000f
+dow /home/ejr/pynq150/17_baremetal/arm/grader.elf
+Downloading Program -- /home/ejr/pynq150/17_baremetal/arm/grader.elf
+	section, .text: 0x00100000 - 0x00104cbb
+	section, .ARM.exidx: 0x00104cbc - 0x00104cc3
+	section, .bss: 0x00104cc4 - 0x00105117
+  0%    0MB   0.0MB/s  ??:?? ETA100%    0MB   0.5MB/s  00:00    
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded /home/ejr/pynq150/17_baremetal/arm/grader.elf
+con
+ARM_STARTED
+
+
+pynq150 bare-metal ARM console (17_baremetal, build Nov 28 2026 16:38:39)
+PS7 core 0, global timer 325000000 Hz
+FPGA0_CLK_CTRL 0x00200500  FPGA1_CLK_CTRL 0x00400500  FPGA_RST_CTRL 0x00000000
+!!! ARM exception 1 (1 undef, 2 svc, 3 pabt, 4 dabt, 5 irq, 6 fiq) at lr=0x0010137c
+
+LOG_STATE=0xee01 pass=0 fail=0
+
+RUN_BAREMETAL_DONE
+--- PS UART console as seen by kick.py ---
+
+
+pynq150 bare-metal ARM console (17_baremetal, build Nov 28 2026 16:38:39)
+PS7 core 0, global timer 325000000 Hz
+FPGA0_CLK_CTR
+!!! ARM exception 1 (1 undef, 2 svc, 3 pabt, 4 dabt, 5 irq, 6 fiq) at lr=0x0010137c
+
+kick.py: 0 kick(s) sent
