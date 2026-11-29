@@ -1,0 +1,1500 @@
+
+#### 2026-11-28 15:59:18 PST perf_bench proj7 --sweeper on --secs 30 --capture capture/b15_proj7_sweep.png --log hwtest/logs/b15_proj7_on.log --json hwtest/logs/b15_proj7_on.json
+
+
+> sw 7 800000c0
+> jal 60000000
+
+
+PROJ-7.4:
+MAGIC: fedbeef4
+Bs: 1
+CLK: 00:01  SECS: 1  FR: 62
+CLK: 00:02  SECS: 2  FR: 60
+CLK: 00:03  SECS: 3  FR: 60
+CLK: 00:04  SECS: 4  FR: 61
+CLK: 00:05  SECS: 5  FR: 60
+CLK: 00:06  SECS: 6  FR: 60
+CLK: 00:07  SECS: 7  FR: 61
+CLK: 00:08  SECS: 8  FR: 60
+CLK: 00:09  SECS: 9  FR: 60
+CLK: 00:10  SECS: 10  FR: 60
+CLK: 00:11  SECS: 11  FR: 61
+CLK: 00:12  SECS: 12  FR: 60
+CLK: 00:13  SECS: 13  FR: 60
+CLK: 00:14  SECS: 14  FR: 61
+CLK: 00:15  SECS: 15  FR: 60
+CLK: 00:16  SECS: 16  FR: 60
+CLK: 00:17  SECS: 17  FR: 61
+
+#### capture capture/b15_proj7_sweep.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_proj7_sweep.png
+CLK: 00:18  SECS: 18  FR: 60
+CLK: 00:19  SECS: 19  FR: 60
+CLK: 00:20  SECS: 20  FR: 61
+CLK: 00:21  SECS: 21  FR: 60
+CLK: 00:22  SECS: 22  FR: 60
+CLK: 00:23  SECS: 23  FR: 61
+CLK: 00:24  SECS: 24  FR: 60
+CLK: 00:25  SECS: 25  FR: 60
+CLK: 00:26  SECS: 26  FR: 61
+CLK: 00:27  SECS: 27  FR: 60
+CLK: 00:28  SECS: 28  FR: 60
+CLK: 00:29  SECS: 29  FR: 61
+CLK: 00:30  SECS: 30  FR: 60
+CLK: 00:31  SECS: 31  FR: 60
+CLK: 00:32  SECS: 32  FR: 60
+
+>>>TOTALS>>>  CLK: 00:32  SECS: 32  FR: 1940
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:602734be
+> sw 1 800000c4
+> lw 800000c8
+800000c8:2bab1d3a
+> sw 2 800000c4
+> lw 800000c8
+800000c8:13e71e8e
+> sw 3 800000c4
+> lw 800000c8
+800000c8:0f330309
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:0037df80
+> sw 6 800000c4
+> lw 800000c8
+800000c8:047c3c05
+> sw 7 800000c4
+> lw 800000c8
+800000c8:00027efc
+> sw 8 800000c4
+> lw 800000c8
+800000c8:06ef6e9f
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:0013e8a2
+> sw b 800000c4
+> lw 800000c8
+800000c8:04a4583c
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:0f46ebab
+> sw e 800000c4
+> lw 800000c8
+800000c8:00027efc
+> sw f 800000c4
+> lw 800000c8
+800000c8:5d6a0c27
+> sw 10 800000c4
+> lw 800000c8
+800000c8:00541f25
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:00000794
+> sw 14 800000c4
+> lw 800000c8
+800000c8:000ca791
+> sw 15 800000c4
+> lw 800000c8
+800000c8:0053493a
+> sw 16 800000c4
+> lw 800000c8
+800000c8:0000079a
+> sw 17 800000c4
+> lw 800000c8
+800000c8:00000006
+> sw 18 800000c4
+> lw 800000c8
+800000c8:00073bb3
+> sw 19 800000c4
+> lw 800000c8
+800000c8:00076d1f
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000003
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:42fc3a31
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS proj7 sweeper=on 30.0s
+  CYC            1613182142
+  GPU_BUSY        732634426
+  GPU_WREQ        333913742
+  GPU_WR          255001353
+  GPU_ST_PIXF             0
+  GPU_ST_CPU        3661696
+  GPU_ST_GATE      75250693
+  GPU_RD             163580
+  PIXF_RD         116354719
+  CPU_RD                  0
+  CPU_WR            1304738
+  RC_BACKLOG       77879356
+  RC_FFULL                0
+  AXI_WR          256306091
+  AXI_RD             163580
+  WR_OS_SUM      1567231015
+  RD_OS_SUM         5512997
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES               1940
+  FRAME_LAST         829329
+  FRAME_MAX         5458234
+  VSYNC                1946
+  MISSED                  6
+  GBUSY_LAST         474035
+  GBUSY_MAX          486687
+  WR_OS_SUM_HI            3
+  RD_OS_SUM_HI            0
+  PF_OS_SUM      1123826225
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.873
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.011
+  gpu_st_gate_frac_of_wreq          0.225
+  wreq_frac_of_busy                 0.456
+  wr_lat_clk                       56.386
+  rd_lat_clk                       33.702
+  wr_MBps                         254.212
+  rd_MBps                           0.162
+  backlog_frac                      0.048
+  gpu_wr_MBps_while_busy          556.897
+  gpu_px_per_us_while_busy         17.403
+  frame_last_ms                    16.587
+  frame_max_ms                    109.165
+  gbusy_last_ms                     9.481
+  gbusy_max_ms                      9.734
+sw 6 800000c0
+> 
+#### 2026-11-28 15:59:57 PST perf_bench proj7 --sweeper off --secs 20 --log hwtest/logs/b15_proj7_off.log --json hwtest/logs/b15_proj7_off.json
+
+
+> sw 7 800000c0
+> jal 60000000
+
+
+PROJ-7.4:
+MAGIC: fedbeef4
+Bs: 1
+CLK: 00:01  SECS: 1  FR: 61
+CLK: 00:02  SECS: 2  FR: 61
+CLK: 00:03  SECS: 3  FR: 60
+CLK: 00:04  SECS: 4  FR: 60
+CLK: 00:05  SECS: 5  FR: 61
+CLK: 00:06  SECS: 6  FR: 60
+CLK: 00:07  SECS: 7  FR: 60
+CLK: 00:08  SECS: 8  FR: 61
+CLK: 00:09  SECS: 9  FR: 60
+CLK: 00:10  SECS: 10  FR: 60
+CLK: 00:11  SECS: 11  FR: 61
+CLK: 00:12  SECS: 12  FR: 60
+CLK: 00:13  SECS: 13  FR: 60
+CLK: 00:14  SECS: 14  FR: 60
+CLK: 00:15  SECS: 15  FR: 61
+CLK: 00:16  SECS: 16  FR: 60
+CLK: 00:17  SECS: 17  FR: 60
+CLK: 00:18  SECS: 18  FR: 61
+CLK: 00:19  SECS: 19  FR: 60
+CLK: 00:20  SECS: 20  FR: 60
+CLK: 00:21  SECS: 21  FR: 61
+CLK: 00:22  SECS: 22  FR: 60
+
+>>>TOTALS>>>  CLK: 00:22  SECS: 22  FR: 1335
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:4244d00b
+> sw 1 800000c4
+> lw 800000c8
+800000c8:0f33d890
+> sw 2 800000c4
+> lw 800000c8
+800000c8:08d31b59
+> sw 3 800000c4
+> lw 800000c8
+800000c8:05972925
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:0025d60c
+> sw 6 800000c4
+> lw 800000c8
+800000c8:03161c28
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0001b337
+> sw 8 800000c4
+> lw 800000c8
+800000c8:04cbeb58
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:000d9026
+> sw b 800000c4
+> lw 800000c8
+800000c8:03307e46
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:05a4b94b
+> sw e 800000c4
+> lw 800000c8
+800000c8:0001b337
+> sw f 800000c4
+> lw 800000c8
+800000c8:d1f29c7a
+> sw 10 800000c4
+> lw 800000c8
+800000c8:0036d02d
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:00000537
+> sw 14 800000c4
+> lw 800000c8
+800000c8:000ca5bb
+> sw 15 800000c4
+> lw 800000c8
+800000c8:00522dc9
+> sw 16 800000c4
+> lw 800000c8
+800000c8:0000053d
+> sw 17 800000c4
+> lw 800000c8
+800000c8:00000006
+> sw 18 800000c4
+> lw 800000c8
+800000c8:0002f4bd
+> sw 19 800000c4
+> lw 800000c8
+800000c8:0002f53e
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:839dc457
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS proj7 sweeper=off 20.0s
+  CYC            1111805963
+  GPU_BUSY        255056016
+  GPU_WREQ        148052825
+  GPU_WR           93792549
+  GPU_ST_PIXF             0
+  GPU_ST_CPU        2479628
+  GPU_ST_GATE      51780648
+  GPU_RD             111415
+  PIXF_RD          80472920
+  CPU_RD                  0
+  CPU_WR             888870
+  RC_BACKLOG       53509702
+  RC_FFULL                0
+  AXI_WR           94681419
+  AXI_RD             111415
+  WR_OS_SUM      3522337914
+  RD_OS_SUM         3592237
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES               1335
+  FRAME_LAST         828859
+  FRAME_MAX         5385673
+  VSYNC                1341
+  MISSED                  6
+  GBUSY_LAST         193725
+  GBUSY_MAX          193854
+  WR_OS_SUM_HI            1
+  RD_OS_SUM_HI            0
+  PF_OS_SUM      2208154711
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.719
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.017
+  gpu_st_gate_frac_of_wreq          0.350
+  wreq_frac_of_busy                 0.580
+  wr_lat_clk                       82.564
+  rd_lat_clk                       32.242
+  wr_MBps                         136.256
+  rd_MBps                           0.160
+  backlog_frac                      0.048
+  gpu_wr_MBps_while_busy          588.373
+  gpu_px_per_us_while_busy         18.387
+  frame_last_ms                    16.577
+  frame_max_ms                    107.713
+  gbusy_last_ms                     3.874
+  gbusy_max_ms                      3.877
+sw 6 800000c0
+> 
+#### 2026-11-28 16:00:27 PST stress_bench --hex hwtest/stress.hex --levels 0,3,6,9 --cpu 0 --secs 15 --capture-dir capture --tag b15 --log hwtest/logs/b15_stress.log --json hwtest/logs/b15_stress_c0.json
+
+
+> lw 50000000
+50000000:fedbeef4
+> lw 50000708
+50000708:246500ff
+> lw 50000e0c
+50000e0c:00000000
+> 
+#### loading 900 words into X5
+file 50000000 3600 > lw 50000000
+50000000:3c1f4000
+> lw 50000708
+50000708:afa20070
+> lw 50000e0c
+50000e0c:00000000
+> sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=0 fps=60 gpu_avg=10760 gpu_max=10871 frm_max=16582 late=0 x=0
+L=0 C=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+L=0 C=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+
+#### capture capture/b15_L0_c0.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L0_c0.png
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16579 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16579 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16579 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16579 late=0 x=0
+S L=0 C=0 fps=61 gpu_avg=3144 gpu_max=3144 frm_max=16582 late=0 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2dd2671b
+> sw 1 800000c4
+> lw 800000c8
+800000c8:08afd1df
+> sw 2 800000c4
+> lw 800000c8
+800000c8:0559c719
+> sw 3 800000c4
+> lw 800000c8
+800000c8:0350b1a0
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 6 800000c4
+> lw 800000c8
+800000c8:02091579
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000039f
+> sw 8 800000c4
+> lw 800000c8
+800000c8:035104ac
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:00007dbe
+> sw b 800000c4
+> lw 800000c8
+800000c8:020915ac
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:03512f5e
+> sw e 800000c4
+> lw 800000c8
+800000c8:0000039f
+> sw f 800000c4
+> lw 800000c8
+800000c8:1512be3b
+> sw 10 800000c4
+> lw 800000c8
+800000c8:0000666e
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:0000039f
+> sw 14 800000c4
+> lw 800000c8
+800000c8:000ca618
+> sw 15 800000c4
+> lw 800000c8
+800000c8:000cb80c
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a0
+> sw 17 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 18 800000c4
+> lw 800000c8
+800000c8:00026621
+> sw 19 800000c4
+> lw 800000c8
+800000c8:00026631
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:0ad97516
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=0 cpu=0 15.0s
+  CYC             768763675
+  GPU_BUSY        145740255
+  GPU_WREQ         89769753
+  GPU_WR           55620000
+  GPU_ST_PIXF             0
+  GPU_ST_CPU              0
+  GPU_ST_GATE      34149753
+  GPU_RD                927
+  PIXF_RD          55641260
+  CPU_RD                  0
+  CPU_WR              32190
+  RC_BACKLOG       34149804
+  RC_FFULL                0
+  AXI_WR           55652190
+  AXI_RD                927
+  WR_OS_SUM       353549883
+  RD_OS_SUM           26222
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES                927
+  FRAME_LAST         828952
+  FRAME_MAX          833548
+  VSYNC                 928
+  MISSED                  1
+  GBUSY_LAST         157217
+  GBUSY_MAX          157233
+  WR_OS_SUM_HI            1
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       182023446
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.620
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.000
+  gpu_st_gate_frac_of_wreq          0.380
+  wreq_frac_of_busy                 0.616
+  wr_lat_clk                       83.528
+  rd_lat_clk                       28.287
+  wr_MBps                         115.827
+  rd_MBps                           0.002
+  backlog_frac                      0.044
+  gpu_wr_MBps_while_busy          610.621
+  gpu_px_per_us_while_busy         19.082
+  frame_last_ms                    16.579
+  frame_max_ms                     16.671
+  gbusy_last_ms                     3.144
+  gbusy_max_ms                      3.145
+sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=0 fps=60 gpu_avg=10760 gpu_max=10871 frm_max=16582 late=0 x=0
+L=3 C=0
+S L=3 C=0 fps=61 gpu_avg=10776 gpu_max=10884 frm_max=16579 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10786 gpu_max=10907 frm_max=16582 late=0 x=0
+L=3 C=0
+S L=3 C=0 fps=61 gpu_avg=10775 gpu_max=10895 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10791 gpu_max=10868 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10782 gpu_max=10888 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10776 gpu_max=10891 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10787 gpu_max=10857 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10776 gpu_max=10866 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10781 gpu_max=10898 frm_max=16582 late=0 x=0
+
+#### capture capture/b15_L3_c0.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L3_c0.png
+S L=3 C=0 fps=61 gpu_avg=10786 gpu_max=10915 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10780 gpu_max=10872 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10784 gpu_max=10869 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10773 gpu_max=10867 frm_max=16579 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10777 gpu_max=10862 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10779 gpu_max=10898 frm_max=16579 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10781 gpu_max=10873 frm_max=16582 late=0 x=0
+S L=3 C=0 fps=61 gpu_avg=10782 gpu_max=10867 frm_max=16579 late=0 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2debb2cf
+> sw 1 800000c4
+> lw 800000c8
+800000c8:1dd8e1ef
+> sw 2 800000c4
+> lw 800000c8
+800000c8:0eeccb80
+> sw 3 800000c4
+> lw 800000c8
+800000c8:0a982d2a
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:0000192a
+> sw 6 800000c4
+> lw 800000c8
+800000c8:0454852c
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000d61b
+> sw 8 800000c4
+> lw 800000c8
+800000c8:0352d958
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:001cd066
+> sw b 800000c4
+> lw 800000c8
+800000c8:0455e5f9
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:0ab4fd90
+> sw e 800000c4
+> lw 800000c8
+800000c8:0000d61b
+> sw f 800000c4
+> lw 800000c8
+800000c8:b2045440
+> sw 10 800000c4
+> lw 800000c8
+800000c8:001dccdb
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:000003a1
+> sw 14 800000c4
+> lw 800000c8
+800000c8:000ca2f1
+> sw 15 800000c4
+> lw 800000c8
+800000c8:000cd158
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a2
+> sw 17 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 18 800000c4
+> lw 800000c8
+800000c8:00083990
+> sw 19 800000c4
+> lw 800000c8
+800000c8:000853e5
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:1a712a65
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=3 cpu=0 15.0s
+  CYC             770421455
+  GPU_BUSY        500752879
+  GPU_WREQ        250399616
+  GPU_WR          177745194
+  GPU_ST_PIXF             0
+  GPU_ST_CPU           6442
+  GPU_ST_GATE      72647980
+  GPU_RD              54811
+  PIXF_RD          55761240
+  CPU_RD                  0
+  CPU_WR            1888358
+  RC_BACKLOG       72738297
+  RC_FFULL                0
+  AXI_WR          179633552
+  AXI_RD              54811
+  WR_OS_SUM      2986628160
+  RD_OS_SUM         1952987
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES                929
+  FRAME_LAST         828145
+  FRAME_MAX          840024
+  VSYNC                 930
+  MISSED                  1
+  GBUSY_LAST         539024
+  GBUSY_MAX          545765
+  WR_OS_SUM_HI            2
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       443624037
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.817
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.000
+  gpu_st_gate_frac_of_wreq          0.290
+  wreq_frac_of_busy                 0.500
+  wr_lat_clk                       64.445
+  rd_lat_clk                       35.631
+  wr_MBps                         373.060
+  rd_MBps                           0.114
+  backlog_frac                      0.094
+  gpu_wr_MBps_while_busy          567.929
+  gpu_px_per_us_while_busy         17.748
+  frame_last_ms                    16.563
+  frame_max_ms                     16.800
+  gbusy_last_ms                    10.780
+  gbusy_max_ms                     10.915
+sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=0 fps=60 gpu_avg=10760 gpu_max=10871 frm_max=16579 late=0 x=0
+L=6 C=0
+S L=6 C=0 fps=31 gpu_avg=18403 gpu_max=18542 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18414 gpu_max=18542 frm_max=33158 late=30 x=0
+L=6 C=0
+S L=6 C=0 fps=31 gpu_avg=18409 gpu_max=18550 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18431 gpu_max=18512 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18426 gpu_max=18562 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18401 gpu_max=18480 frm_max=33161 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18414 gpu_max=18520 frm_max=33161 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18399 gpu_max=18525 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18425 gpu_max=18525 frm_max=33158 late=30 x=0
+
+#### capture capture/b15_L6_c0.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L6_c0.png
+S L=6 C=0 fps=31 gpu_avg=18413 gpu_max=18549 frm_max=33161 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18408 gpu_max=18570 frm_max=33161 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18414 gpu_max=18515 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18409 gpu_max=18505 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18391 gpu_max=18496 frm_max=33161 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18419 gpu_max=18610 frm_max=33162 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18418 gpu_max=18526 frm_max=33158 late=30 x=0
+S L=6 C=0 fps=31 gpu_avg=18403 gpu_max=18525 frm_max=33158 late=30 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2dfdae76
+> sw 1 800000c4
+> lw 800000c8
+800000c8:19840064
+> sw 2 800000c4
+> lw 800000c8
+800000c8:0c41c7d6
+> sw 3 800000c4
+> lw 800000c8
+800000c8:08f15dd1
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:0000170d
+> sw 6 800000c4
+> lw 800000c8
+800000c8:035052f8
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000d656
+> sw 8 800000c4
+> lw 800000c8
+800000c8:03542b28
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:001cc0a4
+> sw b 800000c4
+> lw 800000c8
+800000c8:03519ce3
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:090e1e75
+> sw e 800000c4
+> lw 800000c8
+800000c8:0000d656
+> sw f 800000c4
+> lw 800000c8
+800000c8:27ae9500
+> sw 10 800000c4
+> lw 800000c8
+800000c8:001d74f3
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:000001d1
+> sw 14 800000c4
+> lw 800000c8
+800000c8:00195a4b
+> sw 15 800000c4
+> lw 800000c8
+800000c8:001975c1
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a3
+> sw 17 800000c4
+> lw 800000c8
+800000c8:000001d2
+> sw 18 800000c4
+> lw 800000c8
+800000c8:000e0faa
+> sw 19 800000c4
+> lw 800000c8
+800000c8:000e32b4
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:18098d86
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=6 cpu=0 15.0s
+  CYC             771599990
+  GPU_BUSY        428081252
+  GPU_WREQ        205637590
+  GPU_WR          150035921
+  GPU_ST_PIXF             0
+  GPU_ST_CPU           5901
+  GPU_ST_GATE      55595768
+  GPU_RD              54870
+  PIXF_RD          55847720
+  CPU_RD                  0
+  CPU_WR            1884324
+  RC_BACKLOG       55680227
+  RC_FFULL                0
+  AXI_WR          151920245
+  AXI_RD              54870
+  WR_OS_SUM       665752832
+  RD_OS_SUM         1930483
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES                465
+  FRAME_LAST        1661515
+  FRAME_MAX         1668545
+  VSYNC                 931
+  MISSED                466
+  GBUSY_LAST         921514
+  GBUSY_MAX          930484
+  WR_OS_SUM_HI            2
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       403279238
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.853
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.000
+  gpu_st_gate_frac_of_wreq          0.270
+  wreq_frac_of_busy                 0.480
+  wr_lat_clk                       60.925
+  rd_lat_clk                       35.183
+  wr_MBps                         315.024
+  rd_MBps                           0.114
+  backlog_frac                      0.072
+  gpu_wr_MBps_while_busy          560.775
+  gpu_px_per_us_while_busy         17.524
+  frame_last_ms                    33.230
+  frame_max_ms                     33.371
+  gbusy_last_ms                    18.430
+  gbusy_max_ms                     18.610
+sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=0 fps=60 gpu_avg=10760 gpu_max=10871 frm_max=28628 late=1 x=0
+L=9 C=0
+S L=9 C=0 fps=21 gpu_avg=26035 gpu_max=26133 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26058 gpu_max=26188 frm_max=49740 late=20 x=0
+L=9 C=0
+S L=9 C=0 fps=21 gpu_avg=26029 gpu_max=26134 frm_max=49740 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26072 gpu_max=26237 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26057 gpu_max=26198 frm_max=49740 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26031 gpu_max=26172 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26050 gpu_max=26128 frm_max=49741 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26019 gpu_max=26130 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26061 gpu_max=26266 frm_max=49740 late=20 x=0
+
+#### capture capture/b15_L9_c0.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L9_c0.png
+S L=9 C=0 fps=21 gpu_avg=26038 gpu_max=26132 frm_max=49737 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26056 gpu_max=26176 frm_max=49740 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26035 gpu_max=26156 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26020 gpu_max=26203 frm_max=49740 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26022 gpu_max=26176 frm_max=49738 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26022 gpu_max=26198 frm_max=49741 late=20 x=0
+S L=9 C=0 fps=21 gpu_avg=26052 gpu_max=26174 frm_max=49737 late=20 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2df85966
+> sw 1 800000c4
+> lw 800000c8
+800000c8:180e9ad4
+> sw 2 800000c4
+> lw 800000c8
+800000c8:0b5c4980
+> sw 3 800000c4
+> lw 800000c8
+800000c8:08630d28
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:000017ad
+> sw 6 800000c4
+> lw 800000c8
+800000c8:02f924ab
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000d520
+> sw 8 800000c4
+> lw 800000c8
+800000c8:0353c3cc
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw a 800000c4
+> lw 800000c8
+800000c8:001cb8bc
+> sw b 800000c4
+> lw 800000c8
+800000c8:02fa67a0
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:087fc5e4
+> sw e 800000c4
+> lw 800000c8
+800000c8:0000d520
+> sw f 800000c4
+> lw 800000c8
+800000c8:f9411323
+> sw 10 800000c4
+> lw 800000c8
+800000c8:001d6f71
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 13 800000c4
+> lw 800000c8
+800000c8:00000136
+> sw 14 800000c4
+> lw 800000c8
+800000c8:0025f85d
+> sw 15 800000c4
+> lw 800000c8
+800000c8:00262e44
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a3
+> sw 17 800000c4
+> lw 800000c8
+800000c8:0000026d
+> sw 18 800000c4
+> lw 800000c8
+800000c8:0013db54
+> sw 19 800000c4
+> lw 800000c8
+800000c8:00140a04
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000001
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:173f50c8
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=9 cpu=0 15.0s
+  CYC             771250534
+  GPU_BUSY        403610324
+  GPU_WREQ        190597504
+  GPU_WR          140709160
+  GPU_ST_PIXF             0
+  GPU_ST_CPU           6061
+  GPU_ST_GATE      49882283
+  GPU_RD              54560
+  PIXF_RD          55821260
+  CPU_RD                  0
+  CPU_WR            1882300
+  RC_BACKLOG       49964960
+  RC_FFULL                0
+  AXI_WR          142591460
+  AXI_RD              54560
+  WR_OS_SUM      4181791523
+  RD_OS_SUM         1929073
+  WR_OS_MAX              33
+  RD_OS_MAX               1
+  FRAMES                310
+  FRAME_LAST        2488413
+  FRAME_MAX         2502212
+  VSYNC                 931
+  MISSED                621
+  GBUSY_LAST        1301332
+  GBUSY_MAX         1313284
+  WR_OS_SUM_HI            1
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       390025416
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.868
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.000
+  gpu_st_gate_frac_of_wreq          0.262
+  wreq_frac_of_busy                 0.472
+  wr_lat_clk                       59.448
+  rd_lat_clk                       35.357
+  wr_MBps                         295.814
+  rd_MBps                           0.113
+  backlog_frac                      0.065
+  gpu_wr_MBps_while_busy          557.802
+  gpu_px_per_us_while_busy         17.431
+  frame_last_ms                    49.768
+  frame_max_ms                     50.044
+  gbusy_last_ms                    26.027
+  gbusy_max_ms                     26.266
+sw 6 800000c0
+> 
+#### 2026-11-28 16:02:44 PST stress_bench --hex hwtest/stress.hex --levels 3,9 --cpu 1 --secs 15 --capture-dir capture --tag b15 --log hwtest/logs/b15_stress.log --json hwtest/logs/b15_stress_c1.json
+
+
+> lw 50000000
+50000000:3c1f4000
+> lw 50000708
+50000708:afa20070
+> lw 50000e0c
+50000e0c:34206672
+> 
+#### loading 900 words into X5
+file 50000000 3600 > lw 50000000
+50000000:3c1f4000
+> lw 50000708
+50000708:afa20070
+> lw 50000e0c
+50000e0c:00000000
+> sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=0 fps=60 gpu_avg=10760 gpu_max=10871 frm_max=16582 late=0 x=0
+L=3 C=1
+L=3 C=1
+S L=3 C=1 fps=61 gpu_avg=11898 gpu_max=11915 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11902 gpu_max=11922 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11901 gpu_max=11932 frm_max=16582 late=0 x=0
+L=3 C=1
+S L=3 C=1 fps=61 gpu_avg=11900 gpu_max=11926 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11902 gpu_max=11925 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11898 gpu_max=11926 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11901 gpu_max=11916 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11902 gpu_max=11924 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11899 gpu_max=11923 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11902 gpu_max=11938 frm_max=16582 late=0 x=0
+
+#### capture capture/b15_L3_c1.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L3_c1.png
+S L=3 C=1 fps=61 gpu_avg=11900 gpu_max=11928 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11898 gpu_max=11920 frm_max=16579 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11901 gpu_max=11931 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11897 gpu_max=11926 frm_max=16579 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11899 gpu_max=11919 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11898 gpu_max=11919 frm_max=16579 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11902 gpu_max=11925 frm_max=16582 late=0 x=0
+S L=3 C=1 fps=61 gpu_avg=11897 gpu_max=11924 frm_max=16579 late=0 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2deba16e
+> sw 1 800000c4
+> lw 800000c8
+800000c8:1f228a9c
+> sw 2 800000c4
+> lw 800000c8
+800000c8:103a2470
+> sw 3 800000c4
+> lw 800000c8
+800000c8:0a984b85
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:01e7abdd
+> sw 6 800000c4
+> lw 800000c8
+800000c8:03ba2d0e
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000d61b
+> sw 8 800000c4
+> lw 800000c8
+800000c8:0352d890
+> sw 9 800000c4
+> lw 800000c8
+800000c8:00743224
+> sw a 800000c4
+> lw 800000c8
+800000c8:0090f407
+> sw b 800000c4
+> lw 800000c8
+800000c8:048d22a6
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:0b293f8c
+> sw e 800000c4
+> lw 800000c8
+800000c8:0075083f
+> sw f 800000c4
+> lw 800000c8
+800000c8:cd78243d
+> sw 10 800000c4
+> lw 800000c8
+800000c8:165df6e9
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 13 800000c4
+> lw 800000c8
+800000c8:000003a1
+> sw 14 800000c4
+> lw 800000c8
+800000c8:000c9f1c
+> sw 15 800000c4
+> lw 800000c8
+800000c8:000cbcf3
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a1
+> sw 17 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 18 800000c4
+> lw 800000c8
+800000c8:00087f47
+> sw 19 800000c4
+> lw 800000c8
+800000c8:0008aeed
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:1bc13b46
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=3 cpu=1 15.0s
+  CYC             770417006
+  GPU_BUSY        522357404
+  GPU_WREQ        272245872
+  GPU_WR          177752965
+  GPU_ST_PIXF             0
+  GPU_ST_CPU       31960029
+  GPU_ST_GATE      62532878
+  GPU_RD              54811
+  PIXF_RD          55761040
+  CPU_RD            7615012
+  CPU_WR            9499655
+  RC_BACKLOG       76358310
+  RC_FFULL                0
+  AXI_WR          187252620
+  AXI_RD            7669823
+  WR_OS_SUM      3447202877
+  RD_OS_SUM       375256809
+  WR_OS_MAX              33
+  RD_OS_MAX               2
+  FRAMES                929
+  FRAME_LAST         827164
+  FRAME_MAX          834803
+  VSYNC                 929
+  MISSED                  0
+  GBUSY_LAST         556871
+  GBUSY_MAX          569069
+  WR_OS_SUM_HI            2
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       465648454
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.939
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.117
+  gpu_st_gate_frac_of_wreq          0.230
+  wreq_frac_of_busy                 0.521
+  wr_lat_clk                       64.283
+  rd_lat_clk                       48.926
+  wr_MBps                         388.886
+  rd_MBps                          15.929
+  backlog_frac                      0.099
+  gpu_wr_MBps_while_busy          544.464
+  gpu_px_per_us_while_busy         17.014
+  frame_last_ms                    16.543
+  frame_max_ms                     16.696
+  gbusy_last_ms                    11.137
+  gbusy_max_ms                     11.381
+sw 7 800000c0
+> jal 50000000
+
+STRESS-1: keys 0-9 + - level, c cpu traffic, q quit
+L=3 C=0
+S L=3 C=1 fps=61 gpu_avg=10761 gpu_max=10871 frm_max=22369 late=1 x=0
+L=3 C=1
+L=9 C=1
+S L=9 C=1 fps=21 gpu_avg=28122 gpu_max=28153 frm_max=49741 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28124 gpu_max=28160 frm_max=49737 late=20 x=0
+L=9 C=1
+S L=9 C=1 fps=21 gpu_avg=28118 gpu_max=28153 frm_max=49737 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28130 gpu_max=28160 frm_max=49740 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28129 gpu_max=28162 frm_max=49738 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28124 gpu_max=28158 frm_max=49740 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28133 gpu_max=28170 frm_max=49738 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28125 gpu_max=28171 frm_max=49740 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28132 gpu_max=28174 frm_max=49738 late=20 x=0
+
+#### capture capture/b15_L9_c1.png rc=0 saved /home/ejr/pynq150/15_hp2_split/capture/b15_L9_c1.png
+S L=9 C=1 fps=21 gpu_avg=28121 gpu_max=28151 frm_max=49740 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28123 gpu_max=28160 frm_max=49738 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28124 gpu_max=28157 frm_max=49741 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28121 gpu_max=28152 frm_max=49738 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28116 gpu_max=28155 frm_max=49740 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28116 gpu_max=28144 frm_max=49737 late=20 x=0
+S L=9 C=1 fps=21 gpu_avg=28125 gpu_max=28167 frm_max=49740 late=20 x=0
+STRESS quit
+
+
+[Golt45.3.4]
+
+HALTVAL: 00000001
+> sw 0 800000c4
+> lw 800000c8
+800000c8:2df85978
+> sw 1 800000c4
+> lw 800000c8
+800000c8:1926a00f
+> sw 2 800000c4
+> lw 800000c8
+800000c8:0c7798b4
+> sw 3 800000c4
+> lw 800000c8
+800000c8:08638cf6
+> sw 4 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 5 800000c4
+> lw 800000c8
+800000c8:0192198a
+> sw 6 800000c4
+> lw 800000c8
+800000c8:0281f234
+> sw 7 800000c4
+> lw 800000c8
+800000c8:0000d520
+> sw 8 800000c4
+> lw 800000c8
+800000c8:0353c3cc
+> sw 9 800000c4
+> lw 800000c8
+800000c8:0060e60e
+> sw a 800000c4
+> lw 800000c8
+800000c8:007d99f2
+> sw b 800000c4
+> lw 800000c8
+800000c8:032d944d
+> sw c 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw d 800000c4
+> lw 800000c8
+800000c8:08e126e8
+> sw e 800000c4
+> lw 800000c8
+800000c8:0061bb2e
+> sw f 800000c4
+> lw 800000c8
+800000c8:1222e1c3
+> sw 10 800000c4
+> lw 800000c8
+800000c8:113242f5
+> sw 11 800000c4
+> lw 800000c8
+800000c8:00000021
+> sw 12 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 13 800000c4
+> lw 800000c8
+800000c8:00000136
+> sw 14 800000c4
+> lw 800000c8
+800000c8:0025f4af
+> sw 15 800000c4
+> lw 800000c8
+800000c8:00260afb
+> sw 16 800000c4
+> lw 800000c8
+800000c8:000003a3
+> sw 17 800000c4
+> lw 800000c8
+800000c8:0000026d
+> sw 18 800000c4
+> lw 800000c8
+800000c8:0014c054
+> sw 19 800000c4
+> lw 800000c8
+800000c8:0014ed4f
+> sw 1a 800000c4
+> lw 800000c8
+800000c8:00000002
+> sw 1b 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1c 800000c4
+> lw 800000c8
+800000c8:18887576
+> sw 1d 800000c4
+> lw 800000c8
+800000c8:00000020
+> sw 1e 800000c4
+> lw 800000c8
+800000c8:00000000
+> sw 1f 800000c4
+> lw 800000c8
+800000c8:15fe0001
+> 
+#### COUNTERS b15 stress L=9 cpu=1 15.0s
+  CYC             771250552
+  GPU_BUSY        421961743
+  GPU_WREQ        209164468
+  GPU_WR          140741878
+  GPU_ST_PIXF             0
+  GPU_ST_CPU       26352010
+  GPU_ST_GATE      42070580
+  GPU_RD              54560
+  PIXF_RD          55821260
+  CPU_RD            6350350
+  CPU_WR            8231410
+  RC_BACKLOG       53318733
+  RC_FFULL                0
+  AXI_WR          148973288
+  AXI_RD            6404910
+  WR_OS_SUM       304275907
+  RD_OS_SUM       288506613
+  WR_OS_MAX              33
+  RD_OS_MAX               2
+  FRAMES                310
+  FRAME_LAST        2487471
+  FRAME_MAX         2493179
+  VSYNC                 931
+  MISSED                621
+  GBUSY_LAST        1359956
+  GBUSY_MAX         1371471
+  WR_OS_SUM_HI            2
+  RD_OS_SUM_HI            0
+  PF_OS_SUM       411596150
+  PF_OS_MAX              32
+  UF_EVENTS               0
+  ID              368967681
+  gpu_busy_clk_per_wr               2.998
+  gpu_st_pixf_frac_of_wreq          0.000
+  gpu_st_cpu_frac_of_wreq           0.126
+  gpu_st_gate_frac_of_wreq          0.201
+  wreq_frac_of_busy                 0.496
+  wr_lat_clk                       59.703
+  rd_lat_clk                       45.045
+  wr_MBps                         309.053
+  rd_MBps                          13.287
+  backlog_frac                      0.069
+  gpu_wr_MBps_while_busy          533.667
+  gpu_px_per_us_while_busy         16.677
+  frame_last_ms                    49.749
+  frame_max_ms                     49.864
+  gbusy_last_ms                    27.199
+  gbusy_max_ms                     27.429
+sw 6 800000c0
+> ALLDONE
