@@ -1,0 +1,206 @@
+{
+ "tag": "h18",
+ "time": "2026-11-28 17:48:16 PST",
+ "cpu": 0,
+ "runs": [
+  {
+   "level": 9,
+   "S": [
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22843,
+     "gpu_max": 23006,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22820,
+     "gpu_max": 22972,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22812,
+     "gpu_max": 22910,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22842,
+     "gpu_max": 23041,
+     "frm_max": 33161,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22822,
+     "gpu_max": 22945,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22821,
+     "gpu_max": 22952,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22797,
+     "gpu_max": 22971,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22831,
+     "gpu_max": 22976,
+     "frm_max": 33161,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22809,
+     "gpu_max": 22950,
+     "frm_max": 33159,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22838,
+     "gpu_max": 23020,
+     "frm_max": 33160,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22825,
+     "gpu_max": 22948,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22822,
+     "gpu_max": 23103,
+     "frm_max": 33161,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22825,
+     "gpu_max": 22976,
+     "frm_max": 33158,
+     "late": 30,
+     "x": 0
+    },
+    {
+     "L": 9,
+     "C": 0,
+     "fps": 31,
+     "gpu_avg": 22831,
+     "gpu_max": 22963,
+     "frm_max": 33159,
+     "late": 30,
+     "x": 0
+    }
+   ],
+   "v": {
+    "CYC": 769592640,
+    "GPU_BUSY": 529476605,
+    "GPU_WREQ": 210597337,
+    "GPU_WR": 210588284,
+    "GPU_ST_PIXF": 0,
+    "GPU_ST_CPU": 9053,
+    "GPU_ST_GATE": 0,
+    "GPU_RD": 81664,
+    "PIXF_RD": 55701260,
+    "CPU_RD": 0,
+    "CPU_WR": 2807378,
+    "RC_BACKLOG": 0,
+    "RC_FFULL": 0,
+    "AXI_WR": 213395662,
+    "AXI_RD": 81664,
+    "WR_OS_SUM": 3045952031,
+    "RD_OS_SUM": 2565766,
+    "WR_OS_MAX": 20,
+    "RD_OS_MAX": 1,
+    "FRAMES": 464,
+    "FRAME_LAST": 1658797,
+    "FRAME_MAX": 1675673,
+    "VSYNC": 929,
+    "MISSED": 465,
+    "GBUSY_LAST": 1138959,
+    "GBUSY_MAX": 1155152,
+    "WR_OS_SUM_HI": 1,
+    "RD_OS_SUM_HI": 0,
+    "PF_OS_SUM": 116518819,
+    "PF_OS_MAX": 32,
+    "UF_EVENTS": 0,
+    "ID": 419299329
+   },
+   "d": {
+    "gpu_busy_clk_per_wr": 2.514273799771311,
+    "gpu_st_pixf_frac_of_wreq": 0.0,
+    "gpu_st_cpu_frac_of_wreq": 4.298724821957269e-05,
+    "gpu_st_gate_frac_of_wreq": 0.0,
+    "wreq_frac_of_busy": 0.39774625547430936,
+    "wr_lat_clk": 34.40050869918809,
+    "rd_lat_clk": 31.418568769592476,
+    "wr_MBps": 443.6542677954924,
+    "rd_MBps": 0.16978124946725062,
+    "backlog_frac": 0.0,
+    "gpu_wr_MBps_while_busy": 636.366651931675,
+    "gpu_px_per_us_while_busy": 19.886457872864845,
+    "frame_last_ms": 33.17594,
+    "frame_max_ms": 33.51346,
+    "gbusy_last_ms": 22.77918,
+    "gbusy_max_ms": 23.10304
+   },
+   "capture": "capture/h18_L9_c0.png",
+   "uart_tail": "rm_max=33161 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22822 gpu_max=22945 frm_max=33158 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22821 gpu_max=22952 frm_max=33158 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22797 gpu_max=22971 frm_max=33158 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22831 gpu_max=22976 frm_max=33161 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22809 gpu_max=22950 frm_max=33159 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22838 gpu_max=23020 frm_max=33160 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22825 gpu_max=22948 frm_max=33158 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22822 gpu_max=23103 frm_max=33161 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22825 gpu_max=22976 frm_max=33158 late=30 x=0\r\nS L=9 C=0 fps=31 gpu_avg=22831 gpu_max=22963 frm_max=33159 late=30 x=0\r\nSTRESS quit\r\n\r\n\r\n[Golt45.3.4]\r\n\r\nHALTVAL: 00000001\r\n> "
+  }
+ ]
+}
